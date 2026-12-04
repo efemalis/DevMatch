@@ -1,0 +1,23 @@
+# .NET / ASP.NET Core
+**/bin/
+**/obj/
+**/.vs/
+*.user
+*.suo
+appsettings.Development.json
+
+# Flutter / Dart
+**/build/
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.packages
+**/.pub-cache/
+**/.pub/
+**/windows/flutter/ephemeral/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
