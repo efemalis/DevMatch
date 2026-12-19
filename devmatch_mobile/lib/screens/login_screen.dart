@@ -190,6 +190,51 @@ class _LoginScreenState extends State<LoginScreen>
           ? 'Şirket paneline devam et.'
           : 'Geliştirici paneline devam et.');
 
+  Future<void> _editServerUrl() async {
+    final controller = TextEditingController(text: ApiService.baseUrl);
+    final result = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: const Color(0xFF15171C),
+        title: Text('Sunucu adresi', style: _t(17, w: FontWeight.w500)),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'DevMatch API adresini gir. Örnek: 192.168.1.20:5000',
+              style: _t(13, c: _textMuted),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: controller,
+              autofocus: true,
+              keyboardType: TextInputType.url,
+              style: _t(14),
+              decoration: const InputDecoration(
+                hintText: 'http://192.168.1.20:5000/api',
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: const Text('Vazgeç'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(controller.text),
+            child: const Text('Kaydet'),
+          ),
+        ],
+      ),
+    );
+    controller.dispose();
+    if (result == null || !mounted) return;
+    await ApiService.setBaseUrl(result);
+    if (mounted) setState(() {});
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -217,6 +262,32 @@ class _LoginScreenState extends State<LoginScreen>
                     'Yalnızca public GitHub repoları ve açık rıza ile çalışır.',
                     textAlign: TextAlign.center,
                     style: _t(12.5, c: _textMuted),
+                  ),
+                  const SizedBox(height: 10),
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: _isLoading ? null : _editServerUrl,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 6),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const Icon(Icons.dns_outlined,
+                              size: 14, color: _textMuted),
+                          const SizedBox(width: 6),
+                          Flexible(
+                            child: Text(
+                              'Sunucu: ${ApiService.baseUrl}',
+                              overflow: TextOverflow.ellipsis,
+                              style: _t(12, c: _textMuted).copyWith(
+                                decoration: TextDecoration.underline,
+                                decorationColor: _textMuted,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                 ],
               ),
