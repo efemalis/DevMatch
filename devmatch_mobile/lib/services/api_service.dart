@@ -33,6 +33,8 @@ class ApiService {
 
   static Map<String, String> get _headers => {
         'Content-Type': 'application/json',
+        // ngrok ücretsiz planındaki uyarı sayfasını atlar.
+        'ngrok-skip-browser-warning': 'true',
         if (_token != null) 'Authorization': 'Bearer $_token',
       };
 
