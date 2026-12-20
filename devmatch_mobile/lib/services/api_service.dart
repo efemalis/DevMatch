@@ -1,6 +1,9 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'demo_backend.dart';
 
 typedef JsonMap = Map<String, dynamic>;
 
@@ -18,6 +21,20 @@ class ApiService {
 
   static const String _kTokenKey = 'devmatch_token';
   static const String _kUserKey = 'devmatch_user';
+
+  /// Demo modu: gerçek backend yerine bellekteki örnek verilerle çalışır.
+  /// Arayüzde "DEMO MODU" etiketi bu değere göre gösterilir.
+  static final ValueNotifier<bool> demoMode = ValueNotifier(false);
+  static bool get isDemo => demoMode.value;
+
+  static final http.Client _realClient = http.Client();
+  static http.Client get _client => isDemo ? DemoBackend.client : _realClient;
+
+  static void enterDemoMode({required bool isCompany}) {
+    demoMode.value = true;
+    _token = DemoBackend.demoToken;
+    currentUser = DemoBackend.signIn(isCompany: isCompany);
+  }
 
   static String? _token;
   static JsonMap? currentUser;
@@ -80,6 +97,8 @@ class ApiService {
   }
 
   static Future<void> _saveSession() async {
+    // Demo oturumu kalıcı değildir; uygulama yeniden açılınca giriş ekranı gelir.
+    if (isDemo) return;
     final prefs = await SharedPreferences.getInstance();
     if (_token != null) {
       await prefs.setString(_kTokenKey, _token!);
@@ -97,7 +116,7 @@ class ApiService {
     String? gitHubUsername,
   }) async {
     try {
-      final res = await http.post(
+      final res = await _client.post(
         Uri.parse('$baseUrl/auth/register'),
         headers: _headers,
         body: jsonEncode({
@@ -127,7 +146,7 @@ class ApiService {
     required String password,
   }) async {
     try {
-      final res = await http.post(
+      final res = await _client.post(
         Uri.parse('$baseUrl/auth/login'),
         headers: _headers,
         body: jsonEncode({
@@ -155,7 +174,7 @@ class ApiService {
     required String newPassword,
   }) async {
     try {
-      final res = await http.post(
+      final res = await _client.post(
         Uri.parse('$baseUrl/auth/change-password'),
         headers: _headers,
         body: jsonEncode({
@@ -176,7 +195,7 @@ class ApiService {
   }
 
   static Future<List<dynamic>> getInvites() async {
-    final res = await http.get(
+    final res = await _client.get(
       Uri.parse('$baseUrl/invites'),
       headers: _headers,
     );
@@ -194,7 +213,7 @@ class ApiService {
     required String roleTitle,
     required List<String> availableSlots,
   }) async {
-    final res = await http.post(
+    final res = await _client.post(
       Uri.parse('$baseUrl/invites'),
       headers: _headers,
       body: jsonEncode({
@@ -210,7 +229,7 @@ class ApiService {
   }
 
   static Future<bool> selectInviteSlot(String inviteId, String slot) async {
-    final res = await http.patch(
+    final res = await _client.patch(
       Uri.parse('$baseUrl/invites/$inviteId/select-slot'),
       headers: _headers,
       body: jsonEncode({'selectedSlot': slot}),
@@ -223,7 +242,7 @@ class ApiService {
     required String cvText,
   }) async {
     try {
-      final res = await http.post(
+      final res = await _client.post(
         Uri.parse('$baseUrl/analysis/run'),
         headers: _headers,
         body: jsonEncode({
@@ -247,7 +266,7 @@ class ApiService {
     try {
       final query =
           (userId != null && userId.isNotEmpty) ? '?userId=$userId' : '';
-      final res = await http.get(
+      final res = await _client.get(
         Uri.parse('$baseUrl/analysis/history$query'),
         headers: _headers,
       );
@@ -260,7 +279,7 @@ class ApiService {
 
   static Future<Set<String>> getShortlistIds(String userId) async {
     try {
-      final res = await http.get(
+      final res = await _client.get(
         Uri.parse('$baseUrl/shortlists?userId=$userId'),
         headers: _headers,
       );
@@ -280,7 +299,7 @@ class ApiService {
     required bool isCompanyAction,
   }) async {
     try {
-      final res = await http.post(
+      final res = await _client.post(
         Uri.parse('$baseUrl/shortlists/toggle'),
         headers: _headers,
         body: jsonEncode({
@@ -301,7 +320,7 @@ class ApiService {
 
   static Future<JsonMap?> getProfile(String userId) async {
     try {
-      final res = await http.get(
+      final res = await _client.get(
         Uri.parse('$baseUrl/users/$userId'),
         headers: _headers,
       );
@@ -325,7 +344,7 @@ class ApiService {
     List<String>? topStack,
   }) async {
     try {
-      final res = await http.put(
+      final res = await _client.put(
         Uri.parse('$baseUrl/users/$userId'),
         headers: _headers,
         body: jsonEncode({
@@ -352,7 +371,7 @@ class ApiService {
 
   static Future<List<dynamic>> getDiscoveryCandidates() async {
     try {
-      final res = await http.get(
+      final res = await _client.get(
         Uri.parse('$baseUrl/discovery/candidates'),
         headers: _headers,
       );
@@ -365,7 +384,7 @@ class ApiService {
 
   static Future<List<dynamic>> getDiscoveryJobs() async {
     try {
-      final res = await http.get(
+      final res = await _client.get(
         Uri.parse('$baseUrl/discovery/jobs'),
         headers: _headers,
       );
@@ -378,7 +397,7 @@ class ApiService {
 
   static Future<List<dynamic>> getMyJobs() async {
     try {
-      final res = await http.get(
+      final res = await _client.get(
         Uri.parse('$baseUrl/discovery/my-jobs'),
         headers: _headers,
       );
@@ -398,7 +417,7 @@ class ApiService {
     required List<String> requiredStack,
   }) async {
     try {
-      final res = await http.post(
+      final res = await _client.post(
         Uri.parse('$baseUrl/discovery/jobs'),
         headers: _headers,
         body: jsonEncode({
@@ -423,7 +442,7 @@ class ApiService {
 
   static Future<bool> deleteJob(String jobId) async {
     try {
-      final res = await http.delete(
+      final res = await _client.delete(
         Uri.parse('$baseUrl/discovery/jobs/$jobId'),
         headers: _headers,
       );
@@ -433,6 +452,10 @@ class ApiService {
   }
 
   static Future<void> logout() async {
+    if (isDemo) {
+      DemoBackend.signOut();
+      demoMode.value = false;
+    }
     _token = null;
     currentUser = null;
     final prefs = await SharedPreferences.getInstance();

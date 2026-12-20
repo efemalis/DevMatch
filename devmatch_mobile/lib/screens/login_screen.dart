@@ -108,6 +108,7 @@ class _LoginScreenState extends State<LoginScreen>
       _setLoading(true);
       await Future.delayed(const Duration(milliseconds: 550));
       if (!mounted) return;
+      ApiService.enterDemoMode(isCompany: _isCompany);
       _setLoading(false);
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(
@@ -523,7 +524,7 @@ class _LoginScreenState extends State<LoginScreen>
         ),
         const SizedBox(height: 14),
         _GlassButton(
-          label: 'Demo hesapla gir',
+          label: 'Demo modu ile dene (örnek veri)',
           onTap: _isLoading ? null : () => _handleAuth(isDemo: true),
         ),
       ],
