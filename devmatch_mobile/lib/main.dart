@@ -61,9 +61,63 @@ class _DevMatchAppState extends State<DevMatchApp> {
       theme: _applyOutfit(DevMatchTheme.build(Brightness.light)),
       darkTheme: _applyOutfit(DevMatchTheme.build(Brightness.dark)),
       themeMode: ThemeMode.dark,
+      builder: (context, child) => _DemoModeBadge(child: child),
       home: ApiService.isLoggedIn
           ? HomeDiscoveryScreen(isCompany: ApiService.isCompany)
           : const LoginScreen(),
+    );
+  }
+}
+
+/// Demo modundayken her ekranın üstünde görünen "DEMO MODU" etiketi.
+class _DemoModeBadge extends StatelessWidget {
+  const _DemoModeBadge({required this.child});
+
+  final Widget? child;
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<bool>(
+      valueListenable: ApiService.demoMode,
+      builder: (context, isDemo, _) {
+        final content = child ?? const SizedBox.shrink();
+        if (!isDemo) return content;
+        return Stack(
+          children: [
+            content,
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              child: SafeArea(
+                bottom: false,
+                child: IgnorePointer(
+                  child: Center(
+                    child: Container(
+                      margin: const EdgeInsets.only(top: 2),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 3),
+                      decoration: BoxDecoration(
+                        color: const Color(0xE6F59E0B),
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                      child: const Text(
+                        'DEMO MODU · örnek veri',
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                          color: Color(0xFF1A1300),
+                          decoration: TextDecoration.none,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }
