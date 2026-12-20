@@ -76,4 +76,14 @@ app.UseAuthorization();
 app.MapControllers();
 app.MapGet("/api/health", () => new { status = "DevMatch API ve SQL Server ayakta!" });
 
-app.Run("http://localhost:5000");
+// Yerelde varsayılan adres localhost:5000. Azure gibi barındırma ortamları
+// (ASPNETCORE_URLS / ASPNETCORE_HTTP_PORTS) veya --urls ile verilen adres önceliklidir.
+var hostedUrls = builder.Configuration["urls"]
+    ?? builder.Configuration["http_ports"]
+    ?? Environment.GetEnvironmentVariable("ASPNETCORE_URLS")
+    ?? Environment.GetEnvironmentVariable("ASPNETCORE_HTTP_PORTS");
+
+if (string.IsNullOrWhiteSpace(hostedUrls))
+    app.Run("http://localhost:5000");
+else
+    app.Run();

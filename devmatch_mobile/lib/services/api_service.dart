@@ -5,7 +5,16 @@ import 'package:shared_preferences/shared_preferences.dart';
 typedef JsonMap = Map<String, dynamic>;
 
 class ApiService {
-  static const String baseUrl = 'http://localhost:5000/api';
+  /// Derleme sırasında `--dart-define=API_BASE_URL=...` ile verilebilir.
+  /// Uygulama içinden (giriş ekranındaki "Sunucu" ayarı) de değiştirilebilir.
+  static const String defaultBaseUrl = String.fromEnvironment(
+    'API_BASE_URL',
+    defaultValue: 'http://localhost:5000/api',
+  );
+
+  static String baseUrl = defaultBaseUrl;
+
+  static const String _kBaseUrlKey = 'devmatch_base_url';
 
   static const String _kTokenKey = 'devmatch_token';
   static const String _kUserKey = 'devmatch_user';
@@ -24,12 +33,39 @@ class ApiService {
 
   static Map<String, String> get _headers => {
         'Content-Type': 'application/json',
+        // ngrok ücretsiz planındaki uyarı sayfasını atlar.
+        'ngrok-skip-browser-warning': 'true',
         if (_token != null) 'Authorization': 'Bearer $_token',
       };
+
+  /// "192.168.1.20:5000" gibi kısa girişleri "http://192.168.1.20:5000/api"
+  /// biçimine çevirir.
+  static String normalizeBaseUrl(String input) {
+    var url = input.trim();
+    if (url.isEmpty) return defaultBaseUrl;
+    if (!url.startsWith('http://') && !url.startsWith('https://')) {
+      url = 'http://$url';
+    }
+    while (url.endsWith('/')) {
+      url = url.substring(0, url.length - 1);
+    }
+    if (!url.endsWith('/api')) url = '$url/api';
+    return url;
+  }
+
+  static Future<void> setBaseUrl(String input) async {
+    baseUrl = normalizeBaseUrl(input);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_kBaseUrlKey, baseUrl);
+  }
 
   static Future<void> initSession() async {
     try {
       final prefs = await SharedPreferences.getInstance();
+      final savedBaseUrl = prefs.getString(_kBaseUrlKey);
+      if (savedBaseUrl != null && savedBaseUrl.isNotEmpty) {
+        baseUrl = savedBaseUrl;
+      }
       final savedToken = prefs.getString(_kTokenKey);
       final savedUserJson = prefs.getString(_kUserKey);
 
