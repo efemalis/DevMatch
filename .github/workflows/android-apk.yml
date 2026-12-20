@@ -28,6 +28,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+          cache: gradle
+          cache-dependency-path: |
+            devmatch_mobile/android/*.gradle*
+            devmatch_mobile/android/gradle/wrapper/gradle-wrapper.properties
 
       - uses: subosito/flutter-action@v2
         with:
@@ -38,9 +42,16 @@ jobs:
       - run: flutter pub get
 
       - name: Build release APK
+        # Maven Central zaman zaman 429 (Too Many Requests) döndürüyor; bekleyip tekrar dene.
         run: |
-          flutter build apk --release \
-            --dart-define=API_BASE_URL=${{ github.event.inputs.api_base_url || 'http://localhost:5000/api' }}
+          for attempt in 1 2 3; do
+            flutter build apk --release \
+              --dart-define=API_BASE_URL=${{ github.event.inputs.api_base_url || 'http://localhost:5000/api' }} \
+              && exit 0
+            echo "Derleme denemesi $attempt başarısız, 60 sn sonra tekrar denenecek."
+            sleep 60
+          done
+          exit 1
 
       - uses: actions/upload-artifact@v4
         with:
