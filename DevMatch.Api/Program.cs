@@ -1,5 +1,7 @@
 using System.Text;
 using DevMatch.Api.Data;
+using DevMatch.Api.Services;
+using DevMatch.Api.Services.Evidence;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -7,8 +9,16 @@ using Microsoft.OpenApi.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Bu bilgisayara özel ayarlar (ör. GitHub:Token). Dosya git dışında tutulur.
+builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true);
+
 builder.Services.AddControllers();
 builder.Services.AddHttpClient();
+builder.Services.AddMemoryCache();
+builder.Services.AddScoped<WebStateBuilder>();
+builder.Services.AddSingleton<GitHubScanner>();
+builder.Services.AddSingleton<EvidenceScanQueue>();
+builder.Services.AddHostedService<EvidenceScanWorker>();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {

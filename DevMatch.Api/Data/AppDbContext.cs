@@ -15,6 +15,14 @@ public class AppDbContext : DbContext
     public DbSet<ShortlistEntry> ShortlistEntries => Set<ShortlistEntry>();
     public DbSet<JobApplication> JobApplications => Set<JobApplication>();
 
+    public DbSet<WebJobDetail> WebJobDetails => Set<WebJobDetail>();
+    public DbSet<WebEvidence> WebEvidence => Set<WebEvidence>();
+    public DbSet<WebScan> WebScans => Set<WebScan>();
+    public DbSet<WebInterview> WebInterviews => Set<WebInterview>();
+    public DbSet<WebNote> WebNotes => Set<WebNote>();
+    public DbSet<WebMessage> WebMessages => Set<WebMessage>();
+    public DbSet<WebNotice> WebNotices => Set<WebNotice>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -32,5 +40,9 @@ modelBuilder.Entity<JobApplication>()
             .WithOne()
             .HasForeignKey(c => c.UserId)
             .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<WebNote>().HasIndex(n => n.CompanyId);
+        modelBuilder.Entity<WebMessage>().HasIndex(m => m.ApplicationId);
+        modelBuilder.Entity<WebNotice>().HasIndex(n => new { n.UserId, n.At });
     }
 }

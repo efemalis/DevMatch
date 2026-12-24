@@ -1,0 +1,1702 @@
+{
+ "skills": [
+  {
+   "name": "C#",
+   "order": 4,
+   "ext": [
+    "cs"
+   ],
+   "rules": [
+    {
+     "file": {
+      "re": "\\.csproj\\z",
+      "i": true
+     }
+    }
+   ]
+  },
+  {
+   "name": ".NET",
+   "order": 0,
+   "aliases": [
+    "asp.net core",
+    "asp.net",
+    "dotnet",
+    ".net core"
+   ],
+   "rules": [
+    {
+     "file": {
+      "re": "\\.(cs|fs|vb)proj\\z|(^|\\/)Directory\\.(Packages|Build)\\.props\\z",
+      "i": true
+     },
+     "line": {
+      "re": "<TargetFrameworks?>|Sdk=\"Microsoft\\.NET"
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)([a-zA-Z0-9_-]+\\.)?Dockerfile(\\.[a-zA-Z0-9_-]+)?\\z",
+      "i": true
+     },
+     "line": {
+      "re": "mcr\\.microsoft\\.com\\/dotnet"
+     },
+     "weak": true
+    }
+   ]
+  },
+  {
+   "name": "Entity Framework",
+   "order": 11,
+   "aliases": [
+    "ef core",
+    "entity framework core"
+   ],
+   "rules": [
+    {
+     "file": {
+      "re": "\\.(cs|fs|vb)proj\\z|(^|\\/)Directory\\.(Packages|Build)\\.props\\z",
+      "i": true
+     },
+     "line": {
+      "re": "<Package(?:Reference|Version)\\s[^>]*(?:Include|Update)=\"(?:Microsoft\\.EntityFrameworkCore|EntityFramework\"|Npgsql\\.EntityFrameworkCore)",
+      "i": true
+     }
+    }
+   ]
+  },
+  {
+   "name": "CQRS",
+   "order": 7,
+   "aliases": [
+    "mediatr"
+   ],
+   "rules": [
+    {
+     "file": {
+      "re": "\\.(cs|fs|vb)proj\\z|(^|\\/)Directory\\.(Packages|Build)\\.props\\z",
+      "i": true
+     },
+     "line": {
+      "re": "<Package(?:Reference|Version)\\s[^>]*(?:Include|Update)=\"(?:MediatR)",
+      "i": true
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)package\\.json\\z"
+     },
+     "line": {
+      "re": "\"(?:@nestjs\\/cqrs)\"\\s*:\\s*\"(?:[\\^~<>=*0-9vx]|latest|next|workspace:|npm:|file:|git|http)"
+     }
+    }
+   ]
+  },
+  {
+   "name": "SignalR",
+   "order": 45,
+   "rules": [
+    {
+     "file": {
+      "re": "\\.(cs|fs|vb)proj\\z|(^|\\/)Directory\\.(Packages|Build)\\.props\\z",
+      "i": true
+     },
+     "line": {
+      "re": "<Package(?:Reference|Version)\\s[^>]*(?:Include|Update)=\"(?:Microsoft\\.AspNetCore\\.SignalR)",
+      "i": true
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)package\\.json\\z"
+     },
+     "line": {
+      "re": "\"(?:@microsoft\\/signalr)\"\\s*:\\s*\"(?:[\\^~<>=*0-9vx]|latest|next|workspace:|npm:|file:|git|http)"
+     }
+    }
+   ]
+  },
+  {
+   "name": "JavaScript",
+   "order": 21,
+   "aliases": [
+    "js"
+   ],
+   "ext": [
+    "js",
+    "jsx",
+    "mjs",
+    "cjs"
+   ],
+   "rules": [
+    {
+     "file": {
+      "re": "(^|\\/)package\\.json\\z"
+     },
+     "weak": true
+    }
+   ]
+  },
+  {
+   "name": "TypeScript",
+   "order": 55,
+   "aliases": [
+    "ts"
+   ],
+   "ext": [
+    "ts",
+    "tsx"
+   ],
+   "rules": [
+    {
+     "file": {
+      "re": "(^|\\/)package\\.json\\z"
+     },
+     "line": {
+      "re": "\"(?:typescript)\"\\s*:\\s*\"(?:[\\^~<>=*0-9vx]|latest|next|workspace:|npm:|file:|git|http)"
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)tsconfig\\.json\\z"
+     }
+    }
+   ]
+  },
+  {
+   "name": "HTML/CSS",
+   "order": 19,
+   "aliases": [
+    "html",
+    "css",
+    "html5",
+    "css3"
+   ],
+   "ext": [
+    "html",
+    "css",
+    "scss"
+   ],
+   "rules": []
+  },
+  {
+   "name": "React",
+   "order": 38,
+   "aliases": [
+    "react.js",
+    "reactjs"
+   ],
+   "rules": [
+    {
+     "file": {
+      "re": "(^|\\/)package\\.json\\z"
+     },
+     "line": {
+      "re": "\"(?:react)\"\\s*:\\s*\"(?:[\\^~<>=*0-9vx]|latest|next|workspace:|npm:|file:|git|http)"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Next.js",
+   "order": 30,
+   "aliases": [
+    "nextjs"
+   ],
+   "rules": [
+    {
+     "file": {
+      "re": "(^|\\/)package\\.json\\z"
+     },
+     "line": {
+      "re": "\"(?:next)\"\\s*:\\s*\"(?:[\\^~<>=*0-9vx]|latest|next|workspace:|npm:|file:|git|http)"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Vue",
+   "order": 57,
+   "aliases": [
+    "vue.js",
+    "vuejs"
+   ],
+   "rules": [
+    {
+     "file": {
+      "re": "(^|\\/)package\\.json\\z"
+     },
+     "line": {
+      "re": "\"(?:vue|nuxt)\"\\s*:\\s*\"(?:[\\^~<>=*0-9vx]|latest|next|workspace:|npm:|file:|git|http)"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Angular",
+   "order": 1,
+   "rules": [
+    {
+     "file": {
+      "re": "(^|\\/)package\\.json\\z"
+     },
+     "line": {
+      "re": "\"(?:@angular\\/core)\"\\s*:\\s*\"(?:[\\^~<>=*0-9vx]|latest|next|workspace:|npm:|file:|git|http)"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Svelte",
+   "order": 49,
+   "rules": [
+    {
+     "file": {
+      "re": "(^|\\/)package\\.json\\z"
+     },
+     "line": {
+      "re": "\"(?:svelte|@sveltejs\\/kit)\"\\s*:\\s*\"(?:[\\^~<>=*0-9vx]|latest|next|workspace:|npm:|file:|git|http)"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Tailwind CSS",
+   "order": 51,
+   "aliases": [
+    "tailwind",
+    "tailwindcss"
+   ],
+   "rules": [
+    {
+     "file": {
+      "re": "(^|\\/)package\\.json\\z"
+     },
+     "line": {
+      "re": "\"(?:tailwindcss)\"\\s*:\\s*\"(?:[\\^~<>=*0-9vx]|latest|next|workspace:|npm:|file:|git|http)"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Redux",
+   "order": 41,
+   "rules": [
+    {
+     "file": {
+      "re": "(^|\\/)package\\.json\\z"
+     },
+     "line": {
+      "re": "\"(?:redux|@reduxjs\\/toolkit)\"\\s*:\\s*\"(?:[\\^~<>=*0-9vx]|latest|next|workspace:|npm:|file:|git|http)"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Node.js",
+   "order": 31,
+   "aliases": [
+    "node",
+    "nodejs"
+   ],
+   "rules": [
+    {
+     "file": {
+      "re": "(^|\\/)package\\.json\\z"
+     },
+     "line": {
+      "re": "\"(?:express|fastify|koa|@nestjs\\/core|hono|@hapi\\/hapi)\"\\s*:\\s*\"(?:[\\^~<>=*0-9vx]|latest|next|workspace:|npm:|file:|git|http)"
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)package\\.json\\z"
+     },
+     "line": {
+      "re": "\"(?:@types\\/node|nodemon)\"\\s*:\\s*\"(?:[\\^~<>=*0-9vx]|latest|next|workspace:|npm:|file:|git|http)"
+     },
+     "weak": true
+    },
+    {
+     "file": {
+      "re": "(^|\\/)([a-zA-Z0-9_-]+\\.)?Dockerfile(\\.[a-zA-Z0-9_-]+)?\\z",
+      "i": true
+     },
+     "line": {
+      "re": "^FROM\\s+(?:[a-zA-Z0-9_./-]+\\/)?node[:\\s]",
+      "i": true
+     },
+     "weak": true
+    }
+   ]
+  },
+  {
+   "name": "Express",
+   "order": 12,
+   "aliases": [
+    "express.js",
+    "expressjs"
+   ],
+   "rules": [
+    {
+     "file": {
+      "re": "(^|\\/)package\\.json\\z"
+     },
+     "line": {
+      "re": "\"(?:express)\"\\s*:\\s*\"(?:[\\^~<>=*0-9vx]|latest|next|workspace:|npm:|file:|git|http)"
+     }
+    }
+   ]
+  },
+  {
+   "name": "NestJS",
+   "order": 29,
+   "aliases": [
+    "nest.js"
+   ],
+   "rules": [
+    {
+     "file": {
+      "re": "(^|\\/)package\\.json\\z"
+     },
+     "line": {
+      "re": "\"(?:@nestjs\\/core)\"\\s*:\\s*\"(?:[\\^~<>=*0-9vx]|latest|next|workspace:|npm:|file:|git|http)"
+     }
+    }
+   ]
+  },
+  {
+   "name": "GraphQL",
+   "order": 18,
+   "rules": [
+    {
+     "file": {
+      "re": "(^|\\/)package\\.json\\z"
+     },
+     "line": {
+      "re": "\"(?:graphql|@apollo\\/server|@apollo\\/client|apollo-server)\"\\s*:\\s*\"(?:[\\^~<>=*0-9vx]|latest|next|workspace:|npm:|file:|git|http)"
+     }
+    },
+    {
+     "file": {
+      "re": "\\.(cs|fs|vb)proj\\z|(^|\\/)Directory\\.(Packages|Build)\\.props\\z",
+      "i": true
+     },
+     "line": {
+      "re": "<Package(?:Reference|Version)\\s[^>]*(?:Include|Update)=\"(?:HotChocolate|GraphQL)",
+      "i": true
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)pubspec\\.yaml\\z"
+     },
+     "line": {
+      "re": "^\\s+(?:graphql(?:_flutter)?)\\s*:"
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)(requirements[a-zA-Z0-9_.-]*\\.txt|pyproject\\.toml|Pipfile|setup\\.py)\\z"
+     },
+     "line": {
+      "re": "(?:^|[\"'])\\s*(?:graphene|strawberry-graphql|ariadne)(?=[\\s=<>~!\\[;,\"']|\\z)",
+      "i": true
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)go\\.mod\\z"
+     },
+     "line": {
+      "re": "99designs\\/gqlgen"
+     }
+    },
+    {
+     "file": {
+      "re": "\\.(graphql|gql)\\z"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Flutter",
+   "order": 16,
+   "rules": [
+    {
+     "file": {
+      "re": "(^|\\/)pubspec\\.yaml\\z"
+     },
+     "line": {
+      "re": "^\\s+(?:flutter\\s*:\\s*\\z|sdk:\\s*flutter)"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Dart",
+   "order": 8,
+   "ext": [
+    "dart"
+   ],
+   "rules": [
+    {
+     "file": {
+      "re": "(^|\\/)pubspec\\.yaml\\z"
+     },
+     "line": {
+      "re": "^\\s+sdk:\\s*[\"']?[\\^>=<0-9]"
+     }
+    }
+   ]
+  },
+  {
+   "name": "React Native",
+   "order": 39,
+   "rules": [
+    {
+     "file": {
+      "re": "(^|\\/)package\\.json\\z"
+     },
+     "line": {
+      "re": "\"(?:react-native|expo)\"\\s*:\\s*\"(?:[\\^~<>=*0-9vx]|latest|next|workspace:|npm:|file:|git|http)"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Kotlin",
+   "order": 24,
+   "ext": [
+    "kt",
+    "kts"
+   ],
+   "rules": [
+    {
+     "file": {
+      "re": "(^|\\/)(pom\\.xml|build\\.gradle(\\.kts)?|libs\\.versions\\.toml)\\z"
+     },
+     "line": {
+      "re": "org\\.jetbrains\\.kotlin|kotlin\\(\""
+     }
+    }
+   ]
+  },
+  {
+   "name": "Swift",
+   "order": 50,
+   "aliases": [
+    "swiftui"
+   ],
+   "ext": [
+    "swift"
+   ],
+   "rules": [
+    {
+     "file": {
+      "re": "(^|\\/)Package\\.swift\\z"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Unity",
+   "order": 56,
+   "rules": [
+    {
+     "file": {
+      "re": "(^|\\/)ProjectSettings\\/ProjectVersion\\.txt\\z"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Python",
+   "order": 35,
+   "ext": [
+    "py"
+   ],
+   "rules": [
+    {
+     "file": {
+      "re": "(^|\\/)(requirements[a-zA-Z0-9_.-]*\\.txt|pyproject\\.toml|Pipfile|setup\\.py)\\z"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Django",
+   "order": 9,
+   "rules": [
+    {
+     "file": {
+      "re": "(^|\\/)(requirements[a-zA-Z0-9_.-]*\\.txt|pyproject\\.toml|Pipfile|setup\\.py)\\z"
+     },
+     "line": {
+      "re": "(?:^|[\"'])\\s*(?:django)(?=[\\s=<>~!\\[;,\"']|\\z)",
+      "i": true
+     }
+    }
+   ]
+  },
+  {
+   "name": "Flask",
+   "order": 15,
+   "rules": [
+    {
+     "file": {
+      "re": "(^|\\/)(requirements[a-zA-Z0-9_.-]*\\.txt|pyproject\\.toml|Pipfile|setup\\.py)\\z"
+     },
+     "line": {
+      "re": "(?:^|[\"'])\\s*(?:flask)(?=[\\s=<>~!\\[;,\"']|\\z)",
+      "i": true
+     }
+    }
+   ]
+  },
+  {
+   "name": "FastAPI",
+   "order": 13,
+   "rules": [
+    {
+     "file": {
+      "re": "(^|\\/)(requirements[a-zA-Z0-9_.-]*\\.txt|pyproject\\.toml|Pipfile|setup\\.py)\\z"
+     },
+     "line": {
+      "re": "(?:^|[\"'])\\s*(?:fastapi)(?=[\\s=<>~!\\[;,\"']|\\z)",
+      "i": true
+     }
+    }
+   ]
+  },
+  {
+   "name": "Pandas",
+   "order": 32,
+   "aliases": [
+    "numpy"
+   ],
+   "rules": [
+    {
+     "file": {
+      "re": "(^|\\/)(requirements[a-zA-Z0-9_.-]*\\.txt|pyproject\\.toml|Pipfile|setup\\.py)\\z"
+     },
+     "line": {
+      "re": "(?:^|[\"'])\\s*(?:pandas|numpy)(?=[\\s=<>~!\\[;,\"']|\\z)",
+      "i": true
+     }
+    }
+   ]
+  },
+  {
+   "name": "PyTorch",
+   "order": 36,
+   "rules": [
+    {
+     "file": {
+      "re": "(^|\\/)(requirements[a-zA-Z0-9_.-]*\\.txt|pyproject\\.toml|Pipfile|setup\\.py)\\z"
+     },
+     "line": {
+      "re": "(?:^|[\"'])\\s*(?:torch)(?=[\\s=<>~!\\[;,\"']|\\z)",
+      "i": true
+     }
+    }
+   ]
+  },
+  {
+   "name": "TensorFlow",
+   "order": 52,
+   "aliases": [
+    "keras"
+   ],
+   "rules": [
+    {
+     "file": {
+      "re": "(^|\\/)(requirements[a-zA-Z0-9_.-]*\\.txt|pyproject\\.toml|Pipfile|setup\\.py)\\z"
+     },
+     "line": {
+      "re": "(?:^|[\"'])\\s*(?:tensorflow|keras)(?=[\\s=<>~!\\[;,\"']|\\z)",
+      "i": true
+     }
+    }
+   ]
+  },
+  {
+   "name": "scikit-learn",
+   "order": 44,
+   "aliases": [
+    "sklearn"
+   ],
+   "rules": [
+    {
+     "file": {
+      "re": "(^|\\/)(requirements[a-zA-Z0-9_.-]*\\.txt|pyproject\\.toml|Pipfile|setup\\.py)\\z"
+     },
+     "line": {
+      "re": "(?:^|[\"'])\\s*(?:scikit-learn)(?=[\\s=<>~!\\[;,\"']|\\z)",
+      "i": true
+     }
+    }
+   ]
+  },
+  {
+   "name": "Java",
+   "order": 20,
+   "ext": [
+    "java"
+   ],
+   "rules": [
+    {
+     "file": {
+      "re": "(^|\\/)(pom\\.xml|build\\.gradle(\\.kts)?|libs\\.versions\\.toml)\\z"
+     },
+     "weak": true
+    }
+   ]
+  },
+  {
+   "name": "Spring Boot",
+   "order": 46,
+   "aliases": [
+    "spring"
+   ],
+   "rules": [
+    {
+     "file": {
+      "re": "(^|\\/)(pom\\.xml|build\\.gradle(\\.kts)?|libs\\.versions\\.toml)\\z"
+     },
+     "line": {
+      "re": "org\\.springframework"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Go",
+   "order": 17,
+   "aliases": [
+    "golang"
+   ],
+   "ext": [
+    "go"
+   ],
+   "rules": [
+    {
+     "file": {
+      "re": "(^|\\/)go\\.mod\\z"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Rust",
+   "order": 43,
+   "ext": [
+    "rs"
+   ],
+   "rules": [
+    {
+     "file": {
+      "re": "(^|\\/)Cargo\\.toml\\z"
+     }
+    }
+   ]
+  },
+  {
+   "name": "PHP",
+   "order": 33,
+   "ext": [
+    "php"
+   ],
+   "rules": [
+    {
+     "file": {
+      "re": "(^|\\/)composer\\.json\\z"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Laravel",
+   "order": 26,
+   "rules": [
+    {
+     "file": {
+      "re": "(^|\\/)composer\\.json\\z"
+     },
+     "line": {
+      "re": "\"laravel\\/framework\""
+     }
+    }
+   ]
+  },
+  {
+   "name": "Ruby",
+   "order": 42,
+   "aliases": [
+    "rails",
+    "ruby on rails"
+   ],
+   "ext": [
+    "rb"
+   ],
+   "rules": [
+    {
+     "file": {
+      "re": "(^|\\/)Gemfile\\z"
+     }
+    }
+   ]
+  },
+  {
+   "name": "C++",
+   "order": 5,
+   "ext": [
+    "cpp",
+    "cc",
+    "cxx",
+    "hpp"
+   ],
+   "rules": [
+    {
+     "file": {
+      "re": "(^|\\/)CMakeLists\\.txt\\z"
+     },
+     "weak": true
+    }
+   ]
+  },
+  {
+   "name": "SQL",
+   "order": 47,
+   "aliases": [
+    "ms sql server",
+    "sql server",
+    "mssql",
+    "t-sql"
+   ],
+   "rules": [
+    {
+     "file": {
+      "re": "\\.sql\\z",
+      "i": true
+     },
+     "line": {
+      "re": "^\\s*(?:CREATE\\s+(?:TABLE|INDEX|VIEW|PROC)|SELECT\\s|INSERT\\s+INTO|ALTER\\s+TABLE)",
+      "i": true
+     }
+    },
+    {
+     "file": {
+      "re": "\\.(cs|fs|vb)proj\\z|(^|\\/)Directory\\.(Packages|Build)\\.props\\z",
+      "i": true
+     },
+     "line": {
+      "re": "<Package(?:Reference|Version)\\s[^>]*(?:Include|Update)=\"(?:Microsoft\\.EntityFrameworkCore\\.SqlServer|Microsoft\\.Data\\.SqlClient|Dapper)",
+      "i": true
+     }
+    },
+    {
+     "file": {
+      "re": "\\.(cs|fs|vb)proj\\z|(^|\\/)Directory\\.(Packages|Build)\\.props\\z",
+      "i": true
+     },
+     "line": {
+      "re": "<Package(?:Reference|Version)\\s[^>]*(?:Include|Update)=\"(?:Npgsql|Microsoft\\.EntityFrameworkCore)",
+      "i": true
+     },
+     "weak": true
+    },
+    {
+     "file": {
+      "re": "(^|\\/)package\\.json\\z"
+     },
+     "line": {
+      "re": "\"(?:pg|mysql2?|mssql|@prisma\\/client|typeorm|sequelize|knex)\"\\s*:\\s*\"(?:[\\^~<>=*0-9vx]|latest|next|workspace:|npm:|file:|git|http)"
+     },
+     "weak": true
+    },
+    {
+     "file": {
+      "re": "(^|\\/)(requirements[a-zA-Z0-9_.-]*\\.txt|pyproject\\.toml|Pipfile|setup\\.py)\\z"
+     },
+     "line": {
+      "re": "(?:^|[\"'])\\s*(?:psycopg2?(?:-binary)?|sqlalchemy|pymysql)(?=[\\s=<>~!\\[;,\"']|\\z)",
+      "i": true
+     },
+     "weak": true
+    },
+    {
+     "file": {
+      "re": "(^|\\/)(pom\\.xml|build\\.gradle(\\.kts)?|libs\\.versions\\.toml)\\z"
+     },
+     "line": {
+      "re": "postgresql|mysql-connector|spring-boot-starter-data-jpa"
+     },
+     "weak": true
+    },
+    {
+     "file": {
+      "re": "(^|\\/)go\\.mod\\z"
+     },
+     "line": {
+      "re": "jackc\\/pgx|lib\\/pq|gorm\\.io"
+     },
+     "weak": true
+    },
+    {
+     "file": {
+      "re": "(^|\\/)(docker-)?compose([.-][a-zA-Z0-9_.-]+)?\\.ya?ml\\z"
+     },
+     "line": {
+      "re": "image:\\s*[\"']?(?:[a-zA-Z0-9_.-]+\\/)*(?:mcr\\.microsoft\\.com\\/mssql|mssql|postgres|mysql|mariadb)\\b"
+     },
+     "weak": true
+    }
+   ]
+  },
+  {
+   "name": "PostgreSQL",
+   "order": 34,
+   "aliases": [
+    "postgres"
+   ],
+   "rules": [
+    {
+     "file": {
+      "re": "\\.(cs|fs|vb)proj\\z|(^|\\/)Directory\\.(Packages|Build)\\.props\\z",
+      "i": true
+     },
+     "line": {
+      "re": "<Package(?:Reference|Version)\\s[^>]*(?:Include|Update)=\"(?:Npgsql)",
+      "i": true
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)package\\.json\\z"
+     },
+     "line": {
+      "re": "\"(?:pg|postgres)\"\\s*:\\s*\"(?:[\\^~<>=*0-9vx]|latest|next|workspace:|npm:|file:|git|http)"
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)(requirements[a-zA-Z0-9_.-]*\\.txt|pyproject\\.toml|Pipfile|setup\\.py)\\z"
+     },
+     "line": {
+      "re": "(?:^|[\"'])\\s*(?:psycopg2?(?:-binary)?|asyncpg)(?=[\\s=<>~!\\[;,\"']|\\z)",
+      "i": true
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)(pom\\.xml|build\\.gradle(\\.kts)?|libs\\.versions\\.toml)\\z"
+     },
+     "line": {
+      "re": "org\\.postgresql"
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)go\\.mod\\z"
+     },
+     "line": {
+      "re": "jackc\\/pgx|lib\\/pq"
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)(docker-)?compose([.-][a-zA-Z0-9_.-]+)?\\.ya?ml\\z"
+     },
+     "line": {
+      "re": "image:\\s*[\"']?(?:[a-zA-Z0-9_.-]+\\/)*(?:postgres|postgis)\\b"
+     },
+     "weak": true
+    }
+   ]
+  },
+  {
+   "name": "MySQL",
+   "order": 28,
+   "aliases": [
+    "mariadb"
+   ],
+   "rules": [
+    {
+     "file": {
+      "re": "\\.(cs|fs|vb)proj\\z|(^|\\/)Directory\\.(Packages|Build)\\.props\\z",
+      "i": true
+     },
+     "line": {
+      "re": "<Package(?:Reference|Version)\\s[^>]*(?:Include|Update)=\"(?:Pomelo\\.EntityFrameworkCore\\.MySql|MySql)",
+      "i": true
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)package\\.json\\z"
+     },
+     "line": {
+      "re": "\"(?:mysql2?)\"\\s*:\\s*\"(?:[\\^~<>=*0-9vx]|latest|next|workspace:|npm:|file:|git|http)"
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)(requirements[a-zA-Z0-9_.-]*\\.txt|pyproject\\.toml|Pipfile|setup\\.py)\\z"
+     },
+     "line": {
+      "re": "(?:^|[\"'])\\s*(?:pymysql|mysqlclient|mysql-connector-python)(?=[\\s=<>~!\\[;,\"']|\\z)",
+      "i": true
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)(pom\\.xml|build\\.gradle(\\.kts)?|libs\\.versions\\.toml)\\z"
+     },
+     "line": {
+      "re": "mysql-connector"
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)go\\.mod\\z"
+     },
+     "line": {
+      "re": "go-sql-driver\\/mysql"
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)(docker-)?compose([.-][a-zA-Z0-9_.-]+)?\\.ya?ml\\z"
+     },
+     "line": {
+      "re": "image:\\s*[\"']?(?:[a-zA-Z0-9_.-]+\\/)*(?:mysql|mariadb)\\b"
+     },
+     "weak": true
+    }
+   ]
+  },
+  {
+   "name": "SQLite",
+   "order": 48,
+   "rules": [
+    {
+     "file": {
+      "re": "\\.(cs|fs|vb)proj\\z|(^|\\/)Directory\\.(Packages|Build)\\.props\\z",
+      "i": true
+     },
+     "line": {
+      "re": "<Package(?:Reference|Version)\\s[^>]*(?:Include|Update)=\"(?:Microsoft\\.(?:EntityFrameworkCore|Data)\\.Sqlite)",
+      "i": true
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)package\\.json\\z"
+     },
+     "line": {
+      "re": "\"(?:sqlite3|better-sqlite3)\"\\s*:\\s*\"(?:[\\^~<>=*0-9vx]|latest|next|workspace:|npm:|file:|git|http)"
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)pubspec\\.yaml\\z"
+     },
+     "line": {
+      "re": "^\\s+(?:sqflite|drift|sqlite3)\\s*:"
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)go\\.mod\\z"
+     },
+     "line": {
+      "re": "go-sqlite3"
+     }
+    }
+   ]
+  },
+  {
+   "name": "MongoDB",
+   "order": 27,
+   "aliases": [
+    "mongo"
+   ],
+   "rules": [
+    {
+     "file": {
+      "re": "\\.(cs|fs|vb)proj\\z|(^|\\/)Directory\\.(Packages|Build)\\.props\\z",
+      "i": true
+     },
+     "line": {
+      "re": "<Package(?:Reference|Version)\\s[^>]*(?:Include|Update)=\"(?:MongoDB\\.)",
+      "i": true
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)package\\.json\\z"
+     },
+     "line": {
+      "re": "\"(?:mongodb|mongoose)\"\\s*:\\s*\"(?:[\\^~<>=*0-9vx]|latest|next|workspace:|npm:|file:|git|http)"
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)(requirements[a-zA-Z0-9_.-]*\\.txt|pyproject\\.toml|Pipfile|setup\\.py)\\z"
+     },
+     "line": {
+      "re": "(?:^|[\"'])\\s*(?:pymongo|motor)(?=[\\s=<>~!\\[;,\"']|\\z)",
+      "i": true
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)go\\.mod\\z"
+     },
+     "line": {
+      "re": "mongodb\\.org\\/mongo-driver|mongodb\\/mongo-go-driver"
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)(pom\\.xml|build\\.gradle(\\.kts)?|libs\\.versions\\.toml)\\z"
+     },
+     "line": {
+      "re": "mongodb"
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)(docker-)?compose([.-][a-zA-Z0-9_.-]+)?\\.ya?ml\\z"
+     },
+     "line": {
+      "re": "image:\\s*[\"']?(?:[a-zA-Z0-9_.-]+\\/)*(?:mongo)\\b"
+     },
+     "weak": true
+    }
+   ]
+  },
+  {
+   "name": "Redis",
+   "order": 40,
+   "rules": [
+    {
+     "file": {
+      "re": "\\.(cs|fs|vb)proj\\z|(^|\\/)Directory\\.(Packages|Build)\\.props\\z",
+      "i": true
+     },
+     "line": {
+      "re": "<Package(?:Reference|Version)\\s[^>]*(?:Include|Update)=\"(?:StackExchange\\.Redis|Microsoft\\.Extensions\\.Caching\\.StackExchangeRedis)",
+      "i": true
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)package\\.json\\z"
+     },
+     "line": {
+      "re": "\"(?:redis|ioredis)\"\\s*:\\s*\"(?:[\\^~<>=*0-9vx]|latest|next|workspace:|npm:|file:|git|http)"
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)(requirements[a-zA-Z0-9_.-]*\\.txt|pyproject\\.toml|Pipfile|setup\\.py)\\z"
+     },
+     "line": {
+      "re": "(?:^|[\"'])\\s*(?:redis)(?=[\\s=<>~!\\[;,\"']|\\z)",
+      "i": true
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)go\\.mod\\z"
+     },
+     "line": {
+      "re": "redis\\/go-redis|go-redis\\/redis"
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)(pom\\.xml|build\\.gradle(\\.kts)?|libs\\.versions\\.toml)\\z"
+     },
+     "line": {
+      "re": "spring-boot-starter-data-redis|jedis"
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)(docker-)?compose([.-][a-zA-Z0-9_.-]+)?\\.ya?ml\\z"
+     },
+     "line": {
+      "re": "image:\\s*[\"']?(?:[a-zA-Z0-9_.-]+\\/)*(?:redis)\\b"
+     },
+     "weak": true
+    }
+   ]
+  },
+  {
+   "name": "Firebase",
+   "order": 14,
+   "aliases": [
+    "firestore"
+   ],
+   "rules": [
+    {
+     "file": {
+      "re": "(^|\\/)package\\.json\\z"
+     },
+     "line": {
+      "re": "\"(?:firebase|firebase-admin)\"\\s*:\\s*\"(?:[\\^~<>=*0-9vx]|latest|next|workspace:|npm:|file:|git|http)"
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)pubspec\\.yaml\\z"
+     },
+     "line": {
+      "re": "^\\s+(?:firebase_core|cloud_firestore)\\s*:"
+     }
+    },
+    {
+     "file": {
+      "re": "\\.(cs|fs|vb)proj\\z|(^|\\/)Directory\\.(Packages|Build)\\.props\\z",
+      "i": true
+     },
+     "line": {
+      "re": "<Package(?:Reference|Version)\\s[^>]*(?:Include|Update)=\"(?:FirebaseAdmin)",
+      "i": true
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)(pom\\.xml|build\\.gradle(\\.kts)?|libs\\.versions\\.toml)\\z"
+     },
+     "line": {
+      "re": "com\\.google\\.firebase"
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)(requirements[a-zA-Z0-9_.-]*\\.txt|pyproject\\.toml|Pipfile|setup\\.py)\\z"
+     },
+     "line": {
+      "re": "(?:^|[\"'])\\s*(?:firebase-admin)(?=[\\s=<>~!\\[;,\"']|\\z)",
+      "i": true
+     }
+    }
+   ]
+  },
+  {
+   "name": "RabbitMQ",
+   "order": 37,
+   "rules": [
+    {
+     "file": {
+      "re": "\\.(cs|fs|vb)proj\\z|(^|\\/)Directory\\.(Packages|Build)\\.props\\z",
+      "i": true
+     },
+     "line": {
+      "re": "<Package(?:Reference|Version)\\s[^>]*(?:Include|Update)=\"(?:RabbitMQ\\.Client|MassTransit\\.RabbitMQ)",
+      "i": true
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)package\\.json\\z"
+     },
+     "line": {
+      "re": "\"(?:amqplib)\"\\s*:\\s*\"(?:[\\^~<>=*0-9vx]|latest|next|workspace:|npm:|file:|git|http)"
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)(requirements[a-zA-Z0-9_.-]*\\.txt|pyproject\\.toml|Pipfile|setup\\.py)\\z"
+     },
+     "line": {
+      "re": "(?:^|[\"'])\\s*(?:pika)(?=[\\s=<>~!\\[;,\"']|\\z)",
+      "i": true
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)go\\.mod\\z"
+     },
+     "line": {
+      "re": "rabbitmq\\/amqp091-go"
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)(pom\\.xml|build\\.gradle(\\.kts)?|libs\\.versions\\.toml)\\z"
+     },
+     "line": {
+      "re": "spring-boot-starter-amqp"
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)(docker-)?compose([.-][a-zA-Z0-9_.-]+)?\\.ya?ml\\z"
+     },
+     "line": {
+      "re": "image:\\s*[\"']?(?:[a-zA-Z0-9_.-]+\\/)*(?:rabbitmq)\\b"
+     },
+     "weak": true
+    }
+   ]
+  },
+  {
+   "name": "Kafka",
+   "order": 23,
+   "aliases": [
+    "apache kafka"
+   ],
+   "rules": [
+    {
+     "file": {
+      "re": "\\.(cs|fs|vb)proj\\z|(^|\\/)Directory\\.(Packages|Build)\\.props\\z",
+      "i": true
+     },
+     "line": {
+      "re": "<Package(?:Reference|Version)\\s[^>]*(?:Include|Update)=\"(?:Confluent\\.Kafka)",
+      "i": true
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)package\\.json\\z"
+     },
+     "line": {
+      "re": "\"(?:kafkajs)\"\\s*:\\s*\"(?:[\\^~<>=*0-9vx]|latest|next|workspace:|npm:|file:|git|http)"
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)(requirements[a-zA-Z0-9_.-]*\\.txt|pyproject\\.toml|Pipfile|setup\\.py)\\z"
+     },
+     "line": {
+      "re": "(?:^|[\"'])\\s*(?:kafka-python|confluent-kafka)(?=[\\s=<>~!\\[;,\"']|\\z)",
+      "i": true
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)go\\.mod\\z"
+     },
+     "line": {
+      "re": "segmentio\\/kafka-go|IBM\\/sarama"
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)(pom\\.xml|build\\.gradle(\\.kts)?|libs\\.versions\\.toml)\\z"
+     },
+     "line": {
+      "re": "kafka"
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)(docker-)?compose([.-][a-zA-Z0-9_.-]+)?\\.ya?ml\\z"
+     },
+     "line": {
+      "re": "image:\\s*[\"']?(?:[a-zA-Z0-9_.-]+\\/)*(?:kafka|cp-kafka)\\b"
+     },
+     "weak": true
+    }
+   ]
+  },
+  {
+   "name": "Docker",
+   "order": 10,
+   "rules": [
+    {
+     "file": {
+      "re": "(^|\\/)([a-zA-Z0-9_-]+\\.)?Dockerfile(\\.[a-zA-Z0-9_-]+)?\\z",
+      "i": true
+     },
+     "line": {
+      "re": "^\\s*FROM\\s",
+      "i": true
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)(docker-)?compose([.-][a-zA-Z0-9_.-]+)?\\.ya?ml\\z"
+     },
+     "weak": true
+    }
+   ]
+  },
+  {
+   "name": "Kubernetes",
+   "order": 25,
+   "aliases": [
+    "k8s",
+    "helm"
+   ],
+   "rules": [
+    {
+     "file": {
+      "re": "\\.ya?ml\\z"
+     },
+     "line": {
+      "re": "^kind:\\s*(?:Deployment|StatefulSet|DaemonSet|Service|Ingress)\\b"
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)Chart\\.yaml\\z"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Terraform",
+   "order": 53,
+   "rules": [
+    {
+     "file": {
+      "re": "\\.tf\\z"
+     }
+    }
+   ]
+  },
+  {
+   "name": "CI/CD",
+   "order": 6,
+   "aliases": [
+    "github actions",
+    "ci"
+   ],
+   "rules": [
+    {
+     "file": {
+      "re": "^\\.github\\/workflows\\/[^/]+\\.ya?ml\\z|^\\.gitlab-ci\\.yml\\z|^azure-pipelines\\.yml\\z|^Jenkinsfile\\z"
+     },
+     "line": {
+      "re": "^\\s*(?:-\\s+)?(?:run|script|uses|stage|task)\\b"
+     }
+    }
+   ]
+  },
+  {
+   "name": "AWS",
+   "order": 2,
+   "rules": [
+    {
+     "file": {
+      "re": "\\.(cs|fs|vb)proj\\z|(^|\\/)Directory\\.(Packages|Build)\\.props\\z",
+      "i": true
+     },
+     "line": {
+      "re": "<Package(?:Reference|Version)\\s[^>]*(?:Include|Update)=\"(?:AWSSDK\\.)",
+      "i": true
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)package\\.json\\z"
+     },
+     "line": {
+      "re": "\"(?:aws-sdk|@aws-sdk\\/[a-zA-Z0-9_-]+|aws-cdk-lib)\"\\s*:\\s*\"(?:[\\^~<>=*0-9vx]|latest|next|workspace:|npm:|file:|git|http)"
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)(requirements[a-zA-Z0-9_.-]*\\.txt|pyproject\\.toml|Pipfile|setup\\.py)\\z"
+     },
+     "line": {
+      "re": "(?:^|[\"'])\\s*(?:boto3)(?=[\\s=<>~!\\[;,\"']|\\z)",
+      "i": true
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)go\\.mod\\z"
+     },
+     "line": {
+      "re": "aws\\/aws-sdk-go"
+     }
+    },
+    {
+     "file": {
+      "re": "\\.tf\\z"
+     },
+     "line": {
+      "re": "\"aws(?:_[a-zA-Z0-9_]+)?\""
+     }
+    }
+   ]
+  },
+  {
+   "name": "Azure",
+   "order": 3,
+   "rules": [
+    {
+     "file": {
+      "re": "\\.(cs|fs|vb)proj\\z|(^|\\/)Directory\\.(Packages|Build)\\.props\\z",
+      "i": true
+     },
+     "line": {
+      "re": "<Package(?:Reference|Version)\\s[^>]*(?:Include|Update)=\"(?:Azure\\.|Microsoft\\.Azure)",
+      "i": true
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)package\\.json\\z"
+     },
+     "line": {
+      "re": "\"(?:@azure\\/[a-zA-Z0-9_-]+)\"\\s*:\\s*\"(?:[\\^~<>=*0-9vx]|latest|next|workspace:|npm:|file:|git|http)"
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)(requirements[a-zA-Z0-9_.-]*\\.txt|pyproject\\.toml|Pipfile|setup\\.py)\\z"
+     },
+     "line": {
+      "re": "(?:^|[\"'])\\s*(?:azure-[a-zA-Z0-9_-]+)(?=[\\s=<>~!\\[;,\"']|\\z)",
+      "i": true
+     }
+    },
+    {
+     "file": {
+      "re": "\\.tf\\z"
+     },
+     "line": {
+      "re": "\"azurerm(?:_[a-zA-Z0-9_]+)?\""
+     }
+    }
+   ]
+  },
+  {
+   "name": "JWT",
+   "order": 22,
+   "rules": [
+    {
+     "file": {
+      "re": "\\.(cs|fs|vb)proj\\z|(^|\\/)Directory\\.(Packages|Build)\\.props\\z",
+      "i": true
+     },
+     "line": {
+      "re": "<Package(?:Reference|Version)\\s[^>]*(?:Include|Update)=\"(?:Microsoft\\.AspNetCore\\.Authentication\\.JwtBearer|System\\.IdentityModel\\.Tokens\\.Jwt)",
+      "i": true
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)package\\.json\\z"
+     },
+     "line": {
+      "re": "\"(?:jsonwebtoken|@nestjs\\/jwt|jose)\"\\s*:\\s*\"(?:[\\^~<>=*0-9vx]|latest|next|workspace:|npm:|file:|git|http)"
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)(requirements[a-zA-Z0-9_.-]*\\.txt|pyproject\\.toml|Pipfile|setup\\.py)\\z"
+     },
+     "line": {
+      "re": "(?:^|[\"'])\\s*(?:pyjwt|python-jose|djangorestframework-simplejwt)(?=[\\s=<>~!\\[;,\"']|\\z)",
+      "i": true
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)(pom\\.xml|build\\.gradle(\\.kts)?|libs\\.versions\\.toml)\\z"
+     },
+     "line": {
+      "re": "jjwt"
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)go\\.mod\\z"
+     },
+     "line": {
+      "re": "golang-jwt\\/jwt"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Test",
+   "order": 54,
+   "aliases": [
+    "xunit",
+    "jest",
+    "vitest",
+    "pytest",
+    "junit",
+    "unit test"
+   ],
+   "rules": [
+    {
+     "file": {
+      "re": "\\.(cs|fs|vb)proj\\z|(^|\\/)Directory\\.(Packages|Build)\\.props\\z",
+      "i": true
+     },
+     "line": {
+      "re": "<Package(?:Reference|Version)\\s[^>]*(?:Include|Update)=\"(?:xunit|NUnit|MSTest)",
+      "i": true
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)package\\.json\\z"
+     },
+     "line": {
+      "re": "\"(?:jest|vitest|mocha|cypress|@playwright\\/test|@testing-library\\/[a-zA-Z0-9_]+)\"\\s*:\\s*\"(?:[\\^~<>=*0-9vx]|latest|next|workspace:|npm:|file:|git|http)"
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)(requirements[a-zA-Z0-9_.-]*\\.txt|pyproject\\.toml|Pipfile|setup\\.py)\\z"
+     },
+     "line": {
+      "re": "(?:^|[\"'])\\s*(?:pytest)(?=[\\s=<>~!\\[;,\"']|\\z)",
+      "i": true
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)(pom\\.xml|build\\.gradle(\\.kts)?|libs\\.versions\\.toml)\\z"
+     },
+     "line": {
+      "re": "junit"
+     }
+    },
+    {
+     "file": {
+      "re": "(^|\\/)pubspec\\.yaml\\z"
+     },
+     "line": {
+      "re": "^\\s+(?:flutter_test)\\s*:"
+     },
+     "weak": true
+    }
+   ]
+  }
+ ],
+ "picks": [
+  {
+   "file": {
+    "re": "\\.(cs|fs|vb)proj\\z|(^|\\/)Directory\\.(Packages|Build)\\.props\\z",
+    "i": true
+   },
+   "max": 5
+  },
+  {
+   "file": {
+    "re": "(^|\\/)package\\.json\\z"
+   },
+   "max": 3
+  },
+  {
+   "file": {
+    "re": "(^|\\/)pubspec\\.yaml\\z"
+   },
+   "max": 2
+  },
+  {
+   "file": {
+    "re": "(^|\\/)(requirements[a-zA-Z0-9_.-]*\\.txt|pyproject\\.toml|Pipfile|setup\\.py)\\z"
+   },
+   "max": 2
+  },
+  {
+   "file": {
+    "re": "(^|\\/)go\\.mod\\z"
+   },
+   "max": 1
+  },
+  {
+   "file": {
+    "re": "(^|\\/)(pom\\.xml|build\\.gradle(\\.kts)?|libs\\.versions\\.toml)\\z"
+   },
+   "max": 2
+  },
+  {
+   "file": {
+    "re": "(^|\\/)Gemfile\\z"
+   },
+   "max": 1
+  },
+  {
+   "file": {
+    "re": "(^|\\/)composer\\.json\\z"
+   },
+   "max": 1
+  },
+  {
+   "file": {
+    "re": "(^|\\/)Cargo\\.toml\\z"
+   },
+   "max": 1
+  },
+  {
+   "file": {
+    "re": "(^|\\/)([a-zA-Z0-9_-]+\\.)?Dockerfile(\\.[a-zA-Z0-9_-]+)?\\z",
+    "i": true
+   },
+   "max": 2
+  },
+  {
+   "file": {
+    "re": "(^|\\/)(docker-)?compose([.-][a-zA-Z0-9_.-]+)?\\.ya?ml\\z"
+   },
+   "max": 1
+  },
+  {
+   "file": {
+    "re": "^\\.github\\/workflows\\/[^/]+\\.ya?ml\\z|^\\.gitlab-ci\\.yml\\z|^azure-pipelines\\.yml\\z|^Jenkinsfile\\z"
+   },
+   "max": 2
+  },
+  {
+   "file": {
+    "re": "\\.sql\\z",
+    "i": true
+   },
+   "max": 2
+  },
+  {
+   "file": {
+    "re": "\\.tf\\z"
+   },
+   "max": 1
+  },
+  {
+   "file": {
+    "re": "(^|\\/)(k8s|kubernetes|deploy(ments?)?|helm|manifests?)\\/.*\\.ya?ml\\z"
+   },
+   "max": 2
+  },
+  {
+   "file": {
+    "re": "(^|\\/)(tsconfig\\.json|Chart\\.yaml|CMakeLists\\.txt|Package\\.swift|ProjectSettings\\/ProjectVersion\\.txt)\\z"
+   },
+   "max": 1
+  },
+  {
+   "file": {
+    "re": "\\.(graphql|gql)\\z"
+   },
+   "max": 1
+  }
+ ],
+ "vendored": {
+  "re": "(^|\\/)(node_modules|vendor|dist|build|bin|obj|out|target|\\.next|\\.dart_tool|Pods|packages\\/[^/]+\\.[0-9][^/]*|venv|\\.venv|site-packages|__pycache__|third_party|Library)\\/"
+ },
+ "ci": {
+  "re": "^\\.github\\/workflows\\/[^/]+\\.ya?ml\\z|^\\.gitlab-ci\\.yml\\z|^azure-pipelines\\.yml\\z|^Jenkinsfile\\z"
+ },
+ "dockerfile": {
+  "re": "(^|\\/)([a-zA-Z0-9_-]+\\.)?Dockerfile(\\.[a-zA-Z0-9_-]+)?\\z",
+  "i": true
+ },
+ "compose": {
+  "re": "(^|\\/)(docker-)?compose([.-][a-zA-Z0-9_.-]+)?\\.ya?ml\\z"
+ }
+}

@@ -1,0 +1,613 @@
+{
+ "now": 1798102800000,
+ "snapshot": {
+  "login": "ornek",
+  "name": "Örnek Kişi",
+  "bio": "",
+  "location": "İzmir",
+  "eligible": 1,
+  "repos": [
+   {
+    "name": "vitrin",
+    "branch": "main",
+    "language": "TypeScript",
+    "description": "",
+    "commits": 91,
+    "createdAt": 1772182800000,
+    "pushedAt": 1794646800000,
+    "paths": [
+     "package.json",
+     "tsconfig.json",
+     "app/(auth)/giriş/page.tsx",
+     "app/[id]/page.tsx",
+     "app/layout.tsx",
+     "app/a b/page.tsx",
+     "src/components/x.tsx",
+     "src/lib/y.ts",
+     "src/hooks/z.ts",
+     "src/pages/q.ts",
+     "public/index.html"
+    ],
+    "files": [
+     {
+      "path": "package.json",
+      "text": "{\n  \"name\": \"react\",\n  \"dependencies\": {\n    \"next\": \"^1.2.3\",\n    \"react\": \"^1.2.3\",\n    \"tailwindcss\": \"^1.2.3\",\n    \"@reduxjs/toolkit\": \"^1.2.3\",\n    \"@apollo/client\": \"^1.2.3\",\n    \"react-icons\": \"^1.2.3\",\n    \"pg\": \"^1.2.3\",\n    \"vitest\": \"^1.2.3\",\n    \"@aws-sdk/client-s3\": \"^1.2.3\"\n  }\n}"
+     },
+     {
+      "path": "tsconfig.json",
+      "text": "{ \"compilerOptions\": {} }"
+     },
+     {
+      "path": "public/index.html",
+      "text": "<!-- yorum -->\n<html></html>\n"
+     },
+     {
+      "path": "node_modules/express/package.json",
+      "text": "{\n  \"name\": \"react\",\n  \"dependencies\": {\n    \"express\": \"^1.2.3\"\n  }\n}"
+     },
+     {
+      "path": "app/(auth)/giriş/page.tsx",
+      "text": "export default function Page() {\n  const token = 'abc'\n  return null\n}\n"
+     }
+    ]
+   }
+  ]
+ },
+ "claims": [
+  {
+   "text": "ASP.NET Core ile JWT korumalı servis",
+   "skills": [
+    "C#",
+    ".NET",
+    "JWT"
+   ]
+  },
+  {
+   "text": "Kubernetes ve GraphQL",
+   "skills": [
+    "Kubernetes",
+    "GraphQL"
+   ]
+  },
+  {
+   "text": "Kapalı kaynak Swift uygulaması",
+   "skills": [
+    "Swift"
+   ],
+   "closed": true
+  },
+  {
+   "text": "Elixir yok, Angular var",
+   "skills": [
+    "Angular"
+   ]
+  },
+  {
+   "text": "5 kişilik ekibe liderlik ettim",
+   "skills": []
+  }
+ ],
+ "picks": [
+  [
+   "package.json",
+   "tsconfig.json"
+  ]
+ ],
+ "report": {
+  "id": "me",
+  "name": "Örnek Kişi",
+  "title": "TypeScript Developer",
+  "location": "İzmir",
+  "github": "ornek",
+  "email": "",
+  "phone": "",
+  "bio": "",
+  "lastCommitDays": 40,
+  "commitsLastYear": 91,
+  "archScore": 40,
+  "actScore": 48,
+  "claims": [
+   {
+    "id": "cv-1",
+    "text": "ASP.NET Core ile JWT korumalı servis",
+    "status": "missing",
+    "skills": [
+     "C#",
+     ".NET",
+     "JWT"
+    ],
+    "skillStatus": {
+     "C#": "missing",
+     ".NET": "missing",
+     "JWT": "missing"
+    },
+    "snippets": []
+   },
+   {
+    "id": "cv-2",
+    "text": "Kubernetes ve GraphQL",
+    "status": "partial",
+    "skills": [
+     "Kubernetes",
+     "GraphQL"
+    ],
+    "skillStatus": {
+     "Kubernetes": "missing",
+     "GraphQL": "verified"
+    },
+    "snippets": [
+     {
+      "repo": "vitrin",
+      "path": "package.json",
+      "start": 5,
+      "code": "    \"react\": \"^1.2.3\",\n    \"tailwindcss\": \"^1.2.3\",\n    \"@reduxjs/toolkit\": \"^1.2.3\",\n    \"@apollo/client\": \"^1.2.3\",\n    \"react-icons\": \"^1.2.3\",\n    \"pg\": \"^1.2.3\",\n    \"vitest\": \"^1.2.3\",\n    \"@aws-sdk/client-s3\": \"^1.2.3\"\n  }\n}",
+      "hits": [
+       8
+      ],
+      "url": "https://github.com/ornek/vitrin/blob/main/package.json#L8"
+     }
+    ]
+   },
+   {
+    "id": "cv-3",
+    "text": "Kapalı kaynak Swift uygulaması",
+    "status": "unverifiable",
+    "skills": [
+     "Swift"
+    ],
+    "skillStatus": {
+     "Swift": "unverifiable"
+    },
+    "snippets": []
+   },
+   {
+    "id": "cv-4",
+    "text": "Elixir yok, Angular var",
+    "status": "missing",
+    "skills": [
+     "Angular"
+    ],
+    "skillStatus": {
+     "Angular": "missing"
+    },
+    "snippets": []
+   },
+   {
+    "id": "cv-5",
+    "text": "5 kişilik ekibe liderlik ettim",
+    "status": "unverifiable",
+    "skills": [],
+    "snippets": []
+   }
+  ],
+  "extra": [
+   {
+    "id": "code-1",
+    "text": "TypeScript",
+    "status": "verified",
+    "skills": [
+     "TypeScript"
+    ],
+    "snippets": [
+     {
+      "repo": "vitrin",
+      "path": "tsconfig.json",
+      "start": 1,
+      "code": "{ \"compilerOptions\": {} }",
+      "hits": [
+       1
+      ],
+      "url": "https://github.com/ornek/vitrin/blob/main/tsconfig.json#L1"
+     },
+     {
+      "repo": "vitrin",
+      "path": "app/(auth)/giriş/page.tsx",
+      "start": 1,
+      "code": "export default function Page() {\n  const token = •••\n  return null\n}",
+      "hits": [],
+      "url": "https://github.com/ornek/vitrin/blob/main/app/(auth)/giri%C5%9F/page.tsx"
+     }
+    ]
+   },
+   {
+    "id": "code-2",
+    "text": "React",
+    "status": "verified",
+    "skills": [
+     "React"
+    ],
+    "snippets": [
+     {
+      "repo": "vitrin",
+      "path": "package.json",
+      "start": 2,
+      "code": "  \"name\": \"react\",\n  \"dependencies\": {\n    \"next\": \"^1.2.3\",\n    \"react\": \"^1.2.3\",\n    \"tailwindcss\": \"^1.2.3\",\n    \"@reduxjs/toolkit\": \"^1.2.3\",\n    \"@apollo/client\": \"^1.2.3\",\n    \"react-icons\": \"^1.2.3\",\n    \"pg\": \"^1.2.3\",\n    \"vitest\": \"^1.2.3\",\n    \"@aws-sdk/client-s3\": \"^1.2.3\"\n  }\n}",
+      "hits": [
+       5
+      ],
+      "url": "https://github.com/ornek/vitrin/blob/main/package.json#L5"
+     }
+    ]
+   },
+   {
+    "id": "code-3",
+    "text": "Next.js",
+    "status": "verified",
+    "skills": [
+     "Next.js"
+    ],
+    "snippets": [
+     {
+      "repo": "vitrin",
+      "path": "package.json",
+      "start": 1,
+      "code": "{\n  \"name\": \"react\",\n  \"dependencies\": {\n    \"next\": \"^1.2.3\",\n    \"react\": \"^1.2.3\",\n    \"tailwindcss\": \"^1.2.3\",\n    \"@reduxjs/toolkit\": \"^1.2.3\",\n    \"@apollo/client\": \"^1.2.3\",\n    \"react-icons\": \"^1.2.3\",\n    \"pg\": \"^1.2.3\",\n    \"vitest\": \"^1.2.3\",\n    \"@aws-sdk/client-s3\": \"^1.2.3\"\n  }\n}",
+      "hits": [
+       4
+      ],
+      "url": "https://github.com/ornek/vitrin/blob/main/package.json#L4"
+     }
+    ]
+   },
+   {
+    "id": "code-4",
+    "text": "Tailwind CSS",
+    "status": "verified",
+    "skills": [
+     "Tailwind CSS"
+    ],
+    "snippets": [
+     {
+      "repo": "vitrin",
+      "path": "package.json",
+      "start": 3,
+      "code": "  \"dependencies\": {\n    \"next\": \"^1.2.3\",\n    \"react\": \"^1.2.3\",\n    \"tailwindcss\": \"^1.2.3\",\n    \"@reduxjs/toolkit\": \"^1.2.3\",\n    \"@apollo/client\": \"^1.2.3\",\n    \"react-icons\": \"^1.2.3\",\n    \"pg\": \"^1.2.3\",\n    \"vitest\": \"^1.2.3\",\n    \"@aws-sdk/client-s3\": \"^1.2.3\"\n  }\n}",
+      "hits": [
+       6
+      ],
+      "url": "https://github.com/ornek/vitrin/blob/main/package.json#L6"
+     }
+    ]
+   },
+   {
+    "id": "code-5",
+    "text": "Redux",
+    "status": "verified",
+    "skills": [
+     "Redux"
+    ],
+    "snippets": [
+     {
+      "repo": "vitrin",
+      "path": "package.json",
+      "start": 4,
+      "code": "    \"next\": \"^1.2.3\",\n    \"react\": \"^1.2.3\",\n    \"tailwindcss\": \"^1.2.3\",\n    \"@reduxjs/toolkit\": \"^1.2.3\",\n    \"@apollo/client\": \"^1.2.3\",\n    \"react-icons\": \"^1.2.3\",\n    \"pg\": \"^1.2.3\",\n    \"vitest\": \"^1.2.3\",\n    \"@aws-sdk/client-s3\": \"^1.2.3\"\n  }\n}",
+      "hits": [
+       7
+      ],
+      "url": "https://github.com/ornek/vitrin/blob/main/package.json#L7"
+     }
+    ]
+   },
+   {
+    "id": "code-6",
+    "text": "Node.js",
+    "status": "verified",
+    "skills": [
+     "Node.js"
+    ],
+    "snippets": [
+     {
+      "repo": "vitrin",
+      "path": "node_modules/express/package.json",
+      "start": 1,
+      "code": "{\n  \"name\": \"react\",\n  \"dependencies\": {\n    \"express\": \"^1.2.3\"\n  }\n}",
+      "hits": [
+       4
+      ],
+      "url": "https://github.com/ornek/vitrin/blob/main/node_modules/express/package.json#L4"
+     }
+    ]
+   },
+   {
+    "id": "code-7",
+    "text": "Express",
+    "status": "verified",
+    "skills": [
+     "Express"
+    ],
+    "snippets": [
+     {
+      "repo": "vitrin",
+      "path": "node_modules/express/package.json",
+      "start": 1,
+      "code": "{\n  \"name\": \"react\",\n  \"dependencies\": {\n    \"express\": \"^1.2.3\"\n  }\n}",
+      "hits": [
+       4
+      ],
+      "url": "https://github.com/ornek/vitrin/blob/main/node_modules/express/package.json#L4"
+     }
+    ]
+   },
+   {
+    "id": "code-8",
+    "text": "PostgreSQL",
+    "status": "verified",
+    "skills": [
+     "PostgreSQL"
+    ],
+    "snippets": [
+     {
+      "repo": "vitrin",
+      "path": "package.json",
+      "start": 7,
+      "code": "    \"@reduxjs/toolkit\": \"^1.2.3\",\n    \"@apollo/client\": \"^1.2.3\",\n    \"react-icons\": \"^1.2.3\",\n    \"pg\": \"^1.2.3\",\n    \"vitest\": \"^1.2.3\",\n    \"@aws-sdk/client-s3\": \"^1.2.3\"\n  }\n}",
+      "hits": [
+       10
+      ],
+      "url": "https://github.com/ornek/vitrin/blob/main/package.json#L10"
+     }
+    ]
+   },
+   {
+    "id": "code-9",
+    "text": "AWS",
+    "status": "verified",
+    "skills": [
+     "AWS"
+    ],
+    "snippets": [
+     {
+      "repo": "vitrin",
+      "path": "package.json",
+      "start": 9,
+      "code": "    \"react-icons\": \"^1.2.3\",\n    \"pg\": \"^1.2.3\",\n    \"vitest\": \"^1.2.3\",\n    \"@aws-sdk/client-s3\": \"^1.2.3\"\n  }\n}",
+      "hits": [
+       12
+      ],
+      "url": "https://github.com/ornek/vitrin/blob/main/package.json#L12"
+     }
+    ]
+   },
+   {
+    "id": "code-10",
+    "text": "Test",
+    "status": "verified",
+    "skills": [
+     "Test"
+    ],
+    "snippets": [
+     {
+      "repo": "vitrin",
+      "path": "package.json",
+      "start": 8,
+      "code": "    \"@apollo/client\": \"^1.2.3\",\n    \"react-icons\": \"^1.2.3\",\n    \"pg\": \"^1.2.3\",\n    \"vitest\": \"^1.2.3\",\n    \"@aws-sdk/client-s3\": \"^1.2.3\"\n  }\n}",
+      "hits": [
+       11
+      ],
+      "url": "https://github.com/ornek/vitrin/blob/main/package.json#L11"
+     }
+    ]
+   },
+   {
+    "id": "code-11",
+    "text": "JavaScript",
+    "status": "partial",
+    "skills": [
+     "JavaScript"
+    ],
+    "snippets": [
+     {
+      "repo": "vitrin",
+      "path": "package.json",
+      "start": 1,
+      "code": "{\n  \"name\": \"react\",\n  \"dependencies\": {\n    \"next\": \"^1.2.3\",\n    \"react\": \"^1.2.3\",\n    \"tailwindcss\": \"^1.2.3\",\n    \"@reduxjs/toolkit\": \"^1.2.3\",\n    \"@apollo/client\": \"^1.2.3\",\n    \"react-icons\": \"^1.2.3\",\n    \"pg\": \"^1.2.3\",\n    \"vitest\": \"^1.2.3\",\n    \"@aws-sdk/client-s3\": \"^1.2.3\"\n  }\n}",
+      "hits": [
+       1
+      ],
+      "url": "https://github.com/ornek/vitrin/blob/main/package.json#L1"
+     },
+     {
+      "repo": "vitrin",
+      "path": "node_modules/express/package.json",
+      "start": 1,
+      "code": "{\n  \"name\": \"react\",\n  \"dependencies\": {\n    \"express\": \"^1.2.3\"\n  }\n}",
+      "hits": [
+       1
+      ],
+      "url": "https://github.com/ornek/vitrin/blob/main/node_modules/express/package.json#L1"
+     }
+    ]
+   },
+   {
+    "id": "code-12",
+    "text": "HTML/CSS",
+    "status": "partial",
+    "skills": [
+     "HTML/CSS"
+    ],
+    "snippets": [
+     {
+      "repo": "vitrin",
+      "path": "public/index.html",
+      "start": 1,
+      "code": "<!-- yorum -->\n<html></html>",
+      "hits": [],
+      "url": "https://github.com/ornek/vitrin/blob/main/public/index.html"
+     }
+    ]
+   },
+   {
+    "id": "code-13",
+    "text": "SQL",
+    "status": "partial",
+    "skills": [
+     "SQL"
+    ],
+    "snippets": [
+     {
+      "repo": "vitrin",
+      "path": "package.json",
+      "start": 7,
+      "code": "    \"@reduxjs/toolkit\": \"^1.2.3\",\n    \"@apollo/client\": \"^1.2.3\",\n    \"react-icons\": \"^1.2.3\",\n    \"pg\": \"^1.2.3\",\n    \"vitest\": \"^1.2.3\",\n    \"@aws-sdk/client-s3\": \"^1.2.3\"\n  }\n}",
+      "hits": [
+       10
+      ],
+      "url": "https://github.com/ornek/vitrin/blob/main/package.json#L10"
+     }
+    ]
+   }
+  ],
+  "timeline": [
+   {
+    "skill": "AWS",
+    "from": 1772182800000,
+    "to": 1794646800000,
+    "repos": [
+     "vitrin"
+    ]
+   },
+   {
+    "skill": "Express",
+    "from": 1772182800000,
+    "to": 1794646800000,
+    "repos": [
+     "vitrin"
+    ]
+   },
+   {
+    "skill": "GraphQL",
+    "from": 1772182800000,
+    "to": 1794646800000,
+    "repos": [
+     "vitrin"
+    ]
+   },
+   {
+    "skill": "Next.js",
+    "from": 1772182800000,
+    "to": 1794646800000,
+    "repos": [
+     "vitrin"
+    ]
+   },
+   {
+    "skill": "Node.js",
+    "from": 1772182800000,
+    "to": 1794646800000,
+    "repos": [
+     "vitrin"
+    ]
+   },
+   {
+    "skill": "PostgreSQL",
+    "from": 1772182800000,
+    "to": 1794646800000,
+    "repos": [
+     "vitrin"
+    ]
+   },
+   {
+    "skill": "React",
+    "from": 1772182800000,
+    "to": 1794646800000,
+    "repos": [
+     "vitrin"
+    ]
+   },
+   {
+    "skill": "Redux",
+    "from": 1772182800000,
+    "to": 1794646800000,
+    "repos": [
+     "vitrin"
+    ]
+   },
+   {
+    "skill": "Tailwind CSS",
+    "from": 1772182800000,
+    "to": 1794646800000,
+    "repos": [
+     "vitrin"
+    ]
+   },
+   {
+    "skill": "Test",
+    "from": 1772182800000,
+    "to": 1794646800000,
+    "repos": [
+     "vitrin"
+    ]
+   },
+   {
+    "skill": "TypeScript",
+    "from": 1772182800000,
+    "to": 1794646800000,
+    "repos": [
+     "vitrin"
+    ]
+   }
+  ],
+  "repos": [
+   {
+    "name": "vitrin",
+    "language": "TypeScript",
+    "color": "#4b8bd4",
+    "commits": 91,
+    "description": ""
+   }
+  ],
+  "experience": [],
+  "education": [],
+  "languages": [],
+  "live": {
+   "at": 1798102800000,
+   "cv": true,
+   "repos": 1,
+   "eligible": 1,
+   "files": 5,
+   "signals": [
+    "manifest",
+    "layers"
+   ]
+  }
+ },
+ "jobs": [
+  {
+   "stack": [
+    "asp.net core",
+    "K8s",
+    "Elixir"
+   ],
+   "weights": {
+    "lang": 45,
+    "arch": 30,
+    "act": 25
+   },
+   "score": 24
+  },
+  {
+   "stack": [
+    "React",
+    "typescript",
+    "sql server",
+    "Swift"
+   ],
+   "weights": {
+    "lang": 60,
+    "arch": 20,
+    "act": 20
+   },
+   "score": 55
+  },
+  {
+   "stack": [],
+   "weights": {
+    "lang": 0,
+    "arch": 0,
+    "act": 0
+   },
+   "score": 0
+  }
+ ]
+}

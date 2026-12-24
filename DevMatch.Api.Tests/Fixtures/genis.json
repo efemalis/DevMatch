@@ -1,0 +1,2041 @@
+{
+ "now": 1798102800000,
+ "snapshot": {
+  "login": "ornek",
+  "name": "Örnek Kişi",
+  "bio": "",
+  "location": "İzmir",
+  "eligible": 8,
+  "repos": [
+   {
+    "name": "servis",
+    "branch": "main",
+    "language": "C#",
+    "description": "Türkçe açıklama",
+    "commits": 214,
+    "createdAt": 1737622800000,
+    "pushedAt": 1797930000000,
+    "paths": [
+     "src/Api/Api.csproj",
+     "src/Domain/Domain.csproj",
+     "tests/Api.Tests/Api.Tests.csproj",
+     "src/Api/Program.cs",
+     "src/Api/İlanController.cs",
+     "src/Api/Migrations/001_Init.cs",
+     "Dockerfile",
+     "docker-compose.yml",
+     ".github/workflows/ci.yml",
+     "db/001_tablolar.sql",
+     "deploy/api.yaml",
+     "infra/main.tf",
+     "README.md"
+    ],
+    "files": [
+     {
+      "path": "docker-compose.yml",
+      "text": "services:\n  db:\n    image: \"postgres:16\"\n    environment:\n      POSTGRES_PASSWORD: gizli\n  mq:\n    image: rabbitmq:3\n  cache:\n    image: docker.io/library/redis:7\n"
+     },
+     {
+      "path": "Dockerfile",
+      "text": "# yorum\nFROM mcr.microsoft.com/dotnet/aspnet:8.0\nENV API_TOKEN=abc123\nCOPY . .\n"
+     },
+     {
+      "path": "README.md",
+      "text": "flask, FROM node, react-native"
+     },
+     {
+      "path": "db/001_tablolar.sql",
+      "text": "-- CREATE TABLE eski\nCREATE TABLE Ilanlar (Id int);\ncreate index IX on Ilanlar(Id);\nSELECT 1"
+     },
+     {
+      "path": "deploy/api.yaml",
+      "text": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: api\n"
+     },
+     {
+      "path": "infra/main.tf",
+      "text": "provider \"aws\" {\n  secret_key = \"x\"\n}\nresource \"azurerm_resource_group\" \"rg\" {}\n"
+     },
+     {
+      "path": ".github/workflows/ci.yml",
+      "text": "name: ci\njobs:\n  build:\n    steps:\n      - uses: actions/checkout@v4\n      - run: dotnet test\n"
+     },
+     {
+      "path": "src/Api/Api.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk.Web\">\r\n  <PropertyGroup>\r\n    <TargetFramework>net8.0</TargetFramework>\r\n  </PropertyGroup>\r\n  <ItemGroup>\r\n    <PackageReference Include=\"Microsoft.EntityFrameworkCore.SqlServer\" Version=\"8.0.1\" />\r\n    <PackageReference Include=\"MediatR\" Version=\"8.0.1\" />\r\n    <PackageReference Include=\"StackExchange.Redis\" Version=\"8.0.1\" />\r\n    <PackageReference Include=\"Confluent.Kafka\" Version=\"8.0.1\" />\r\n    <PackageReference Include=\"Microsoft.AspNetCore.Authentication.JwtBearer\" Version=\"8.0.1\" />\r\n    <PackageReference Include=\"MongoDB.Driver\" Version=\"8.0.1\" />\r\n  </ItemGroup>\r\n</Project>\r\n"
+     },
+     {
+      "path": "src/Api/Program.cs",
+      "text": "// giriş noktası\nvar builder = WebApplication.CreateBuilder(args);\nvar apiKey = \"cok-gizli\";\nstring ConnectionString = \"Server=.;Password=1\";\n\n\n"
+     },
+     {
+      "path": "src/Domain/Domain.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk.Web\">\r\n  <PropertyGroup>\r\n    <TargetFramework>net8.0</TargetFramework>\r\n  </PropertyGroup>\r\n  <ItemGroup>\r\n    <PackageReference Include=\"Npgsql.EntityFrameworkCore.PostgreSQL\" Version=\"8.0.1\" />\r\n  </ItemGroup>\r\n</Project>\r\n"
+     },
+     {
+      "path": "tests/Api.Tests/Api.Tests.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk.Web\">\r\n  <PropertyGroup>\r\n    <TargetFramework>net8.0</TargetFramework>\r\n  </PropertyGroup>\r\n  <ItemGroup>\r\n    <PackageReference Include=\"xunit\" Version=\"8.0.1\" />\r\n  </ItemGroup>\r\n</Project>\r\n"
+     }
+    ]
+   },
+   {
+    "name": "vitrin",
+    "branch": "main",
+    "language": "TypeScript",
+    "description": "",
+    "commits": 91,
+    "createdAt": 1772182800000,
+    "pushedAt": 1794646800000,
+    "paths": [
+     "package.json",
+     "tsconfig.json",
+     "app/(auth)/giriş/page.tsx",
+     "app/[id]/page.tsx",
+     "app/layout.tsx",
+     "app/a b/page.tsx",
+     "src/components/x.tsx",
+     "src/lib/y.ts",
+     "src/hooks/z.ts",
+     "src/pages/q.ts",
+     "public/index.html"
+    ],
+    "files": [
+     {
+      "path": "package.json",
+      "text": "{\n  \"name\": \"react\",\n  \"dependencies\": {\n    \"next\": \"^1.2.3\",\n    \"react\": \"^1.2.3\",\n    \"tailwindcss\": \"^1.2.3\",\n    \"@reduxjs/toolkit\": \"^1.2.3\",\n    \"@apollo/client\": \"^1.2.3\",\n    \"react-icons\": \"^1.2.3\",\n    \"pg\": \"^1.2.3\",\n    \"vitest\": \"^1.2.3\",\n    \"@aws-sdk/client-s3\": \"^1.2.3\"\n  }\n}"
+     },
+     {
+      "path": "tsconfig.json",
+      "text": "{ \"compilerOptions\": {} }"
+     },
+     {
+      "path": "public/index.html",
+      "text": "<!-- yorum -->\n<html></html>\n"
+     },
+     {
+      "path": "node_modules/express/package.json",
+      "text": "{\n  \"name\": \"react\",\n  \"dependencies\": {\n    \"express\": \"^1.2.3\"\n  }\n}"
+     },
+     {
+      "path": "app/(auth)/giriş/page.tsx",
+      "text": "export default function Page() {\n  const token = 'abc'\n  return null\n}\n"
+     }
+    ]
+   },
+   {
+    "name": "sunucu",
+    "branch": "main",
+    "language": "JavaScript",
+    "description": "",
+    "commits": 12,
+    "createdAt": 1790326800000,
+    "pushedAt": 1790413200000,
+    "paths": [
+     "package.json",
+     "Dockerfile",
+     "index.js",
+     "schema.graphql"
+    ],
+    "files": [
+     {
+      "path": "Dockerfile",
+      "text": "FROM node:20-alpine\nRUN npm ci\n"
+     },
+     {
+      "path": "index.js",
+      "text": "const x = require('express')\n// password: gizli değil\n"
+     },
+     {
+      "path": "package.json",
+      "text": "{\n  \"name\": \"react\",\n  \"dependencies\": {\n    \"express\": \"workspace:*\",\n    \"mongoose\": \"^1.2.3\",\n    \"ioredis\": \"^1.2.3\",\n    \"jsonwebtoken\": \"^1.2.3\",\n    \"socket.io\": \"^1.2.3\"\n  }\n}"
+     },
+     {
+      "path": "schema.graphql",
+      "text": "type Query { a: Int }\n"
+     }
+    ]
+   },
+   {
+    "name": "mobil",
+    "branch": "main",
+    "language": "Dart",
+    "description": "",
+    "commits": 60,
+    "createdAt": 1754902800000,
+    "pushedAt": 1787734800000,
+    "paths": [
+     "pubspec.yaml",
+     "lib/main.dart",
+     "lib/a.dart",
+     "lib/b.dart",
+     "test/widget_test.dart"
+    ],
+    "files": [
+     {
+      "path": "pubspec.yaml",
+      "text": "name: mobil\nenvironment:\n  sdk: ^3.5.0\ndependencies:\n  flutter:\n    sdk: flutter\n  sqflite: ^2.3.0\n  firebase_core: ^3.0.0\ndev_dependencies:\n  flutter_test:\n    sdk: flutter\n"
+     },
+     {
+      "path": "lib/main.dart",
+      "text": "import 'package:flutter/material.dart';\nvoid main() {}\n"
+     }
+    ]
+   },
+   {
+    "name": "analiz",
+    "branch": "main",
+    "language": "Python",
+    "description": "",
+    "commits": 4,
+    "createdAt": 1694422800000,
+    "pushedAt": 1780822800000,
+    "paths": [
+     "requirements.txt",
+     "a.py",
+     "b.py",
+     "notebooks/x.ipynb"
+    ],
+    "files": [
+     {
+      "path": "a.py",
+      "text": "SECRET_KEY = 'x'\nprint('ı İ i I')\n"
+     },
+     {
+      "path": "requirements.txt",
+      "text": "# django\nDjango>=5.0\nflask-cors==4\npandas\nscikit-learn[alldeps]\ntorch ; python_version > '3.9'\npsycopg2-binary\nboto3\n"
+     }
+    ]
+   },
+   {
+    "name": "arac",
+    "branch": "main",
+    "language": "Go",
+    "description": "",
+    "commits": 0,
+    "createdAt": 1796374800000,
+    "pushedAt": 1797238800000,
+    "paths": [
+     "go.mod",
+     "cmd/main.go",
+     "internal/a/a.go",
+     "internal/b/b_test.go"
+    ],
+    "files": [
+     {
+      "path": "go.mod",
+      "text": "module x\n\nrequire (\n\tgithub.com/segmentio/kafka-go v0.4\n\tgithub.com/jackc/pgx/v5 v5.5\n\tgithub.com/golang-jwt/jwt/v5 v5\n)\n"
+     },
+     {
+      "path": "cmd/main.go",
+      "text": "package main\n"
+     }
+    ]
+   },
+   {
+    "name": "eski",
+    "branch": "main",
+    "language": "Java",
+    "description": "",
+    "commits": 0,
+    "createdAt": 1625302800000,
+    "pushedAt": 1720342800000,
+    "paths": [
+     "pom.xml",
+     "src/main/java/App.java"
+    ],
+    "files": [
+     {
+      "path": "pom.xml",
+      "text": "<project>\n  <parent><groupId>org.springframework.boot</groupId></parent>\n  <artifactId>mysql-connector-j</artifactId>\n  <artifactId>junit-jupiter</artifactId>\n</project>\n"
+     },
+     {
+      "path": "src/main/java/App.java",
+      "text": "class App {\n  String uzun = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\";\n}\n"
+     }
+    ]
+   },
+   {
+    "name": "sablon",
+    "branch": "main",
+    "language": "HTML",
+    "description": "",
+    "commits": 3,
+    "createdAt": 1793782800000,
+    "pushedAt": 1793782800000,
+    "paths": [
+     "index.html",
+     "stil.css",
+     "oyun/ProjectSettings/ProjectVersion.txt",
+     "CMakeLists.txt",
+     "a.cpp",
+     "Cargo.toml",
+     "composer.json",
+     "Gemfile"
+    ],
+    "files": [
+     {
+      "path": "a.cpp",
+      "text": "#include <x>\nint main(){}"
+     },
+     {
+      "path": "Cargo.toml",
+      "text": "[package]"
+     },
+     {
+      "path": "CMakeLists.txt",
+      "text": "project(x)"
+     },
+     {
+      "path": "composer.json",
+      "text": "{ \"require\": { \"laravel/framework\": \"^11\" } }"
+     },
+     {
+      "path": "Gemfile",
+      "text": "gem 'rails'"
+     },
+     {
+      "path": "index.html",
+      "text": "<html></html>"
+     },
+     {
+      "path": "stil.css",
+      "text": "a{}"
+     },
+     {
+      "path": "oyun/ProjectSettings/ProjectVersion.txt",
+      "text": "m_EditorVersion: 6000.0.1f1"
+     }
+    ]
+   }
+  ]
+ },
+ "claims": [],
+ "picks": [
+  [
+   "src/Api/Api.csproj",
+   "src/Domain/Domain.csproj",
+   "tests/Api.Tests/Api.Tests.csproj",
+   "Dockerfile",
+   "docker-compose.yml",
+   ".github/workflows/ci.yml",
+   "db/001_tablolar.sql",
+   "infra/main.tf",
+   "deploy/api.yaml"
+  ],
+  [
+   "package.json",
+   "tsconfig.json"
+  ],
+  [
+   "package.json",
+   "Dockerfile",
+   "schema.graphql"
+  ],
+  [
+   "pubspec.yaml"
+  ],
+  [
+   "requirements.txt"
+  ],
+  [
+   "go.mod"
+  ],
+  [
+   "pom.xml"
+  ],
+  [
+   "Gemfile",
+   "composer.json",
+   "Cargo.toml",
+   "CMakeLists.txt"
+  ]
+ ],
+ "report": {
+  "id": "me",
+  "name": "Örnek Kişi",
+  "title": "C# & TypeScript Developer",
+  "location": "İzmir",
+  "github": "ornek",
+  "email": "",
+  "phone": "",
+  "bio": "",
+  "lastCommitDays": 2,
+  "commitsLastYear": 384,
+  "archScore": 100,
+  "actScore": 100,
+  "claims": [
+   {
+    "id": "code-1",
+    "text": "C#",
+    "status": "verified",
+    "skills": [
+     "C#"
+    ],
+    "snippets": [
+     {
+      "repo": "servis",
+      "path": "src/Api/Api.csproj",
+      "start": 1,
+      "code": "<Project Sdk=\"Microsoft.NET.Sdk.Web\">\n  <PropertyGroup>\n    <TargetFramework>net8.0</TargetFramework>\n  </PropertyGroup>\n  <ItemGroup>\n    <PackageReference Include=\"Microsoft.EntityFrameworkCore.SqlServer\" Version=\"8.0.1\" />\n    <PackageReference Include=\"MediatR\" Version=\"8.0.1\" />\n    <PackageReference Include=\"StackExchange.Redis\" Version=\"8.0.1\" />\n    <PackageReference Include=\"Confluent.Kafka\" Version=\"8.0.1\" />\n    <PackageReference Include=\"Microsoft.AspNetCore.Authentication.JwtBearer\" Version=\"8.0.1\" />\n    <PackageReference Include=\"MongoDB.Driver\" Version=\"8.0.1\" />\n  </ItemGroup>\n</Project>",
+      "hits": [
+       1
+      ],
+      "url": "https://github.com/ornek/servis/blob/main/src/Api/Api.csproj#L1"
+     },
+     {
+      "repo": "servis",
+      "path": "src/Domain/Domain.csproj",
+      "start": 1,
+      "code": "<Project Sdk=\"Microsoft.NET.Sdk.Web\">\n  <PropertyGroup>\n    <TargetFramework>net8.0</TargetFramework>\n  </PropertyGroup>\n  <ItemGroup>\n    <PackageReference Include=\"Npgsql.EntityFrameworkCore.PostgreSQL\" Version=\"8.0.1\" />\n  </ItemGroup>\n</Project>",
+      "hits": [
+       1
+      ],
+      "url": "https://github.com/ornek/servis/blob/main/src/Domain/Domain.csproj#L1"
+     },
+     {
+      "repo": "servis",
+      "path": "tests/Api.Tests/Api.Tests.csproj",
+      "start": 1,
+      "code": "<Project Sdk=\"Microsoft.NET.Sdk.Web\">\n  <PropertyGroup>\n    <TargetFramework>net8.0</TargetFramework>\n  </PropertyGroup>\n  <ItemGroup>\n    <PackageReference Include=\"xunit\" Version=\"8.0.1\" />\n  </ItemGroup>\n</Project>",
+      "hits": [
+       1
+      ],
+      "url": "https://github.com/ornek/servis/blob/main/tests/Api.Tests/Api.Tests.csproj#L1"
+     }
+    ]
+   },
+   {
+    "id": "code-2",
+    "text": ".NET",
+    "status": "verified",
+    "skills": [
+     ".NET"
+    ],
+    "snippets": [
+     {
+      "repo": "servis",
+      "path": "src/Api/Api.csproj",
+      "start": 1,
+      "code": "<Project Sdk=\"Microsoft.NET.Sdk.Web\">\n  <PropertyGroup>\n    <TargetFramework>net8.0</TargetFramework>\n  </PropertyGroup>\n  <ItemGroup>\n    <PackageReference Include=\"Microsoft.EntityFrameworkCore.SqlServer\" Version=\"8.0.1\" />\n    <PackageReference Include=\"MediatR\" Version=\"8.0.1\" />\n    <PackageReference Include=\"StackExchange.Redis\" Version=\"8.0.1\" />\n    <PackageReference Include=\"Confluent.Kafka\" Version=\"8.0.1\" />\n    <PackageReference Include=\"Microsoft.AspNetCore.Authentication.JwtBearer\" Version=\"8.0.1\" />\n    <PackageReference Include=\"MongoDB.Driver\" Version=\"8.0.1\" />\n  </ItemGroup>\n</Project>",
+      "hits": [
+       1,
+       3
+      ],
+      "url": "https://github.com/ornek/servis/blob/main/src/Api/Api.csproj#L1"
+     },
+     {
+      "repo": "servis",
+      "path": "src/Domain/Domain.csproj",
+      "start": 1,
+      "code": "<Project Sdk=\"Microsoft.NET.Sdk.Web\">\n  <PropertyGroup>\n    <TargetFramework>net8.0</TargetFramework>\n  </PropertyGroup>\n  <ItemGroup>\n    <PackageReference Include=\"Npgsql.EntityFrameworkCore.PostgreSQL\" Version=\"8.0.1\" />\n  </ItemGroup>\n</Project>",
+      "hits": [
+       1,
+       3
+      ],
+      "url": "https://github.com/ornek/servis/blob/main/src/Domain/Domain.csproj#L1"
+     },
+     {
+      "repo": "servis",
+      "path": "tests/Api.Tests/Api.Tests.csproj",
+      "start": 1,
+      "code": "<Project Sdk=\"Microsoft.NET.Sdk.Web\">\n  <PropertyGroup>\n    <TargetFramework>net8.0</TargetFramework>\n  </PropertyGroup>\n  <ItemGroup>\n    <PackageReference Include=\"xunit\" Version=\"8.0.1\" />\n  </ItemGroup>\n</Project>",
+      "hits": [
+       1,
+       3
+      ],
+      "url": "https://github.com/ornek/servis/blob/main/tests/Api.Tests/Api.Tests.csproj#L1"
+     }
+    ]
+   },
+   {
+    "id": "code-3",
+    "text": "Entity Framework",
+    "status": "verified",
+    "skills": [
+     "Entity Framework"
+    ],
+    "snippets": [
+     {
+      "repo": "servis",
+      "path": "src/Api/Api.csproj",
+      "start": 3,
+      "code": "    <TargetFramework>net8.0</TargetFramework>\n  </PropertyGroup>\n  <ItemGroup>\n    <PackageReference Include=\"Microsoft.EntityFrameworkCore.SqlServer\" Version=\"8.0.1\" />\n    <PackageReference Include=\"MediatR\" Version=\"8.0.1\" />\n    <PackageReference Include=\"StackExchange.Redis\" Version=\"8.0.1\" />\n    <PackageReference Include=\"Confluent.Kafka\" Version=\"8.0.1\" />\n    <PackageReference Include=\"Microsoft.AspNetCore.Authentication.JwtBearer\" Version=\"8.0.1\" />\n    <PackageReference Include=\"MongoDB.Driver\" Version=\"8.0.1\" />\n  </ItemGroup>\n</Project>",
+      "hits": [
+       6
+      ],
+      "url": "https://github.com/ornek/servis/blob/main/src/Api/Api.csproj#L6"
+     },
+     {
+      "repo": "servis",
+      "path": "src/Domain/Domain.csproj",
+      "start": 3,
+      "code": "    <TargetFramework>net8.0</TargetFramework>\n  </PropertyGroup>\n  <ItemGroup>\n    <PackageReference Include=\"Npgsql.EntityFrameworkCore.PostgreSQL\" Version=\"8.0.1\" />\n  </ItemGroup>\n</Project>",
+      "hits": [
+       6
+      ],
+      "url": "https://github.com/ornek/servis/blob/main/src/Domain/Domain.csproj#L6"
+     }
+    ]
+   },
+   {
+    "id": "code-4",
+    "text": "CQRS",
+    "status": "verified",
+    "skills": [
+     "CQRS"
+    ],
+    "snippets": [
+     {
+      "repo": "servis",
+      "path": "src/Api/Api.csproj",
+      "start": 4,
+      "code": "  </PropertyGroup>\n  <ItemGroup>\n    <PackageReference Include=\"Microsoft.EntityFrameworkCore.SqlServer\" Version=\"8.0.1\" />\n    <PackageReference Include=\"MediatR\" Version=\"8.0.1\" />\n    <PackageReference Include=\"StackExchange.Redis\" Version=\"8.0.1\" />\n    <PackageReference Include=\"Confluent.Kafka\" Version=\"8.0.1\" />\n    <PackageReference Include=\"Microsoft.AspNetCore.Authentication.JwtBearer\" Version=\"8.0.1\" />\n    <PackageReference Include=\"MongoDB.Driver\" Version=\"8.0.1\" />\n  </ItemGroup>\n</Project>",
+      "hits": [
+       7
+      ],
+      "url": "https://github.com/ornek/servis/blob/main/src/Api/Api.csproj#L7"
+     }
+    ]
+   },
+   {
+    "id": "code-5",
+    "text": "TypeScript",
+    "status": "verified",
+    "skills": [
+     "TypeScript"
+    ],
+    "snippets": [
+     {
+      "repo": "vitrin",
+      "path": "tsconfig.json",
+      "start": 1,
+      "code": "{ \"compilerOptions\": {} }",
+      "hits": [
+       1
+      ],
+      "url": "https://github.com/ornek/vitrin/blob/main/tsconfig.json#L1"
+     },
+     {
+      "repo": "vitrin",
+      "path": "app/(auth)/giriş/page.tsx",
+      "start": 1,
+      "code": "export default function Page() {\n  const token = •••\n  return null\n}",
+      "hits": [],
+      "url": "https://github.com/ornek/vitrin/blob/main/app/(auth)/giri%C5%9F/page.tsx"
+     }
+    ]
+   },
+   {
+    "id": "code-6",
+    "text": "HTML/CSS",
+    "status": "verified",
+    "skills": [
+     "HTML/CSS"
+    ],
+    "snippets": [
+     {
+      "repo": "vitrin",
+      "path": "public/index.html",
+      "start": 1,
+      "code": "<!-- yorum -->\n<html></html>",
+      "hits": [],
+      "url": "https://github.com/ornek/vitrin/blob/main/public/index.html"
+     }
+    ]
+   },
+   {
+    "id": "code-7",
+    "text": "React",
+    "status": "verified",
+    "skills": [
+     "React"
+    ],
+    "snippets": [
+     {
+      "repo": "vitrin",
+      "path": "package.json",
+      "start": 2,
+      "code": "  \"name\": \"react\",\n  \"dependencies\": {\n    \"next\": \"^1.2.3\",\n    \"react\": \"^1.2.3\",\n    \"tailwindcss\": \"^1.2.3\",\n    \"@reduxjs/toolkit\": \"^1.2.3\",\n    \"@apollo/client\": \"^1.2.3\",\n    \"react-icons\": \"^1.2.3\",\n    \"pg\": \"^1.2.3\",\n    \"vitest\": \"^1.2.3\",\n    \"@aws-sdk/client-s3\": \"^1.2.3\"\n  }\n}",
+      "hits": [
+       5
+      ],
+      "url": "https://github.com/ornek/vitrin/blob/main/package.json#L5"
+     }
+    ]
+   },
+   {
+    "id": "code-8",
+    "text": "Next.js",
+    "status": "verified",
+    "skills": [
+     "Next.js"
+    ],
+    "snippets": [
+     {
+      "repo": "vitrin",
+      "path": "package.json",
+      "start": 1,
+      "code": "{\n  \"name\": \"react\",\n  \"dependencies\": {\n    \"next\": \"^1.2.3\",\n    \"react\": \"^1.2.3\",\n    \"tailwindcss\": \"^1.2.3\",\n    \"@reduxjs/toolkit\": \"^1.2.3\",\n    \"@apollo/client\": \"^1.2.3\",\n    \"react-icons\": \"^1.2.3\",\n    \"pg\": \"^1.2.3\",\n    \"vitest\": \"^1.2.3\",\n    \"@aws-sdk/client-s3\": \"^1.2.3\"\n  }\n}",
+      "hits": [
+       4
+      ],
+      "url": "https://github.com/ornek/vitrin/blob/main/package.json#L4"
+     }
+    ]
+   },
+   {
+    "id": "code-9",
+    "text": "Tailwind CSS",
+    "status": "verified",
+    "skills": [
+     "Tailwind CSS"
+    ],
+    "snippets": [
+     {
+      "repo": "vitrin",
+      "path": "package.json",
+      "start": 3,
+      "code": "  \"dependencies\": {\n    \"next\": \"^1.2.3\",\n    \"react\": \"^1.2.3\",\n    \"tailwindcss\": \"^1.2.3\",\n    \"@reduxjs/toolkit\": \"^1.2.3\",\n    \"@apollo/client\": \"^1.2.3\",\n    \"react-icons\": \"^1.2.3\",\n    \"pg\": \"^1.2.3\",\n    \"vitest\": \"^1.2.3\",\n    \"@aws-sdk/client-s3\": \"^1.2.3\"\n  }\n}",
+      "hits": [
+       6
+      ],
+      "url": "https://github.com/ornek/vitrin/blob/main/package.json#L6"
+     }
+    ]
+   },
+   {
+    "id": "code-10",
+    "text": "Redux",
+    "status": "verified",
+    "skills": [
+     "Redux"
+    ],
+    "snippets": [
+     {
+      "repo": "vitrin",
+      "path": "package.json",
+      "start": 4,
+      "code": "    \"next\": \"^1.2.3\",\n    \"react\": \"^1.2.3\",\n    \"tailwindcss\": \"^1.2.3\",\n    \"@reduxjs/toolkit\": \"^1.2.3\",\n    \"@apollo/client\": \"^1.2.3\",\n    \"react-icons\": \"^1.2.3\",\n    \"pg\": \"^1.2.3\",\n    \"vitest\": \"^1.2.3\",\n    \"@aws-sdk/client-s3\": \"^1.2.3\"\n  }\n}",
+      "hits": [
+       7
+      ],
+      "url": "https://github.com/ornek/vitrin/blob/main/package.json#L7"
+     }
+    ]
+   },
+   {
+    "id": "code-11",
+    "text": "Node.js",
+    "status": "verified",
+    "skills": [
+     "Node.js"
+    ],
+    "snippets": [
+     {
+      "repo": "vitrin",
+      "path": "node_modules/express/package.json",
+      "start": 1,
+      "code": "{\n  \"name\": \"react\",\n  \"dependencies\": {\n    \"express\": \"^1.2.3\"\n  }\n}",
+      "hits": [
+       4
+      ],
+      "url": "https://github.com/ornek/vitrin/blob/main/node_modules/express/package.json#L4"
+     },
+     {
+      "repo": "sunucu",
+      "path": "package.json",
+      "start": 1,
+      "code": "{\n  \"name\": \"react\",\n  \"dependencies\": {\n    \"express\": \"workspace:*\",\n    \"mongoose\": \"^1.2.3\",\n    \"ioredis\": \"^1.2.3\",\n    \"jsonwebtoken\": \"^1.2.3\",\n    \"socket.io\": \"^1.2.3\"\n  }\n}",
+      "hits": [
+       4
+      ],
+      "url": "https://github.com/ornek/sunucu/blob/main/package.json#L4"
+     }
+    ]
+   },
+   {
+    "id": "code-12",
+    "text": "Express",
+    "status": "verified",
+    "skills": [
+     "Express"
+    ],
+    "snippets": [
+     {
+      "repo": "vitrin",
+      "path": "node_modules/express/package.json",
+      "start": 1,
+      "code": "{\n  \"name\": \"react\",\n  \"dependencies\": {\n    \"express\": \"^1.2.3\"\n  }\n}",
+      "hits": [
+       4
+      ],
+      "url": "https://github.com/ornek/vitrin/blob/main/node_modules/express/package.json#L4"
+     },
+     {
+      "repo": "sunucu",
+      "path": "package.json",
+      "start": 1,
+      "code": "{\n  \"name\": \"react\",\n  \"dependencies\": {\n    \"express\": \"workspace:*\",\n    \"mongoose\": \"^1.2.3\",\n    \"ioredis\": \"^1.2.3\",\n    \"jsonwebtoken\": \"^1.2.3\",\n    \"socket.io\": \"^1.2.3\"\n  }\n}",
+      "hits": [
+       4
+      ],
+      "url": "https://github.com/ornek/sunucu/blob/main/package.json#L4"
+     }
+    ]
+   },
+   {
+    "id": "code-13",
+    "text": "GraphQL",
+    "status": "verified",
+    "skills": [
+     "GraphQL"
+    ],
+    "snippets": [
+     {
+      "repo": "vitrin",
+      "path": "package.json",
+      "start": 5,
+      "code": "    \"react\": \"^1.2.3\",\n    \"tailwindcss\": \"^1.2.3\",\n    \"@reduxjs/toolkit\": \"^1.2.3\",\n    \"@apollo/client\": \"^1.2.3\",\n    \"react-icons\": \"^1.2.3\",\n    \"pg\": \"^1.2.3\",\n    \"vitest\": \"^1.2.3\",\n    \"@aws-sdk/client-s3\": \"^1.2.3\"\n  }\n}",
+      "hits": [
+       8
+      ],
+      "url": "https://github.com/ornek/vitrin/blob/main/package.json#L8"
+     },
+     {
+      "repo": "sunucu",
+      "path": "schema.graphql",
+      "start": 1,
+      "code": "type Query { a: Int }",
+      "hits": [
+       1
+      ],
+      "url": "https://github.com/ornek/sunucu/blob/main/schema.graphql#L1"
+     }
+    ]
+   },
+   {
+    "id": "code-14",
+    "text": "Flutter",
+    "status": "verified",
+    "skills": [
+     "Flutter"
+    ],
+    "snippets": [
+     {
+      "repo": "mobil",
+      "path": "pubspec.yaml",
+      "start": 2,
+      "code": "environment:\n  sdk: ^3.5.0\ndependencies:\n  flutter:\n    sdk: flutter\n  sqflite: ^2.3.0\n  firebase_core: ^3.0.0\ndev_dependencies:\n  flutter_test:\n    sdk: flutter",
+      "hits": [
+       5,
+       6,
+       11
+      ],
+      "url": "https://github.com/ornek/mobil/blob/main/pubspec.yaml#L5"
+     }
+    ]
+   },
+   {
+    "id": "code-15",
+    "text": "Dart",
+    "status": "verified",
+    "skills": [
+     "Dart"
+    ],
+    "snippets": [
+     {
+      "repo": "mobil",
+      "path": "pubspec.yaml",
+      "start": 1,
+      "code": "name: mobil\nenvironment:\n  sdk: ^3.5.0\ndependencies:\n  flutter:\n    sdk: flutter\n  sqflite: ^2.3.0\n  firebase_core: ^3.0.0\ndev_dependencies:\n  flutter_test:\n    sdk: flutter",
+      "hits": [
+       3
+      ],
+      "url": "https://github.com/ornek/mobil/blob/main/pubspec.yaml#L3"
+     },
+     {
+      "repo": "mobil",
+      "path": "lib/main.dart",
+      "start": 1,
+      "code": "import 'package:flutter/material.dart';\nvoid main() {}",
+      "hits": [],
+      "url": "https://github.com/ornek/mobil/blob/main/lib/main.dart"
+     }
+    ]
+   },
+   {
+    "id": "code-16",
+    "text": "Unity",
+    "status": "verified",
+    "skills": [
+     "Unity"
+    ],
+    "snippets": [
+     {
+      "repo": "sablon",
+      "path": "oyun/ProjectSettings/ProjectVersion.txt",
+      "start": 1,
+      "code": "m_EditorVersion: 6000.0.1f1",
+      "hits": [
+       1
+      ],
+      "url": "https://github.com/ornek/sablon/blob/main/oyun/ProjectSettings/ProjectVersion.txt#L1"
+     }
+    ]
+   },
+   {
+    "id": "code-17",
+    "text": "Python",
+    "status": "verified",
+    "skills": [
+     "Python"
+    ],
+    "snippets": [
+     {
+      "repo": "analiz",
+      "path": "requirements.txt",
+      "start": 1,
+      "code": "# django\nDjango>=5.0\nflask-cors==4\npandas\nscikit-learn[alldeps]\ntorch ; python_version > '3.9'\npsycopg2-binary\nboto3",
+      "hits": [
+       1
+      ],
+      "url": "https://github.com/ornek/analiz/blob/main/requirements.txt#L1"
+     }
+    ]
+   },
+   {
+    "id": "code-18",
+    "text": "Django",
+    "status": "verified",
+    "skills": [
+     "Django"
+    ],
+    "snippets": [
+     {
+      "repo": "analiz",
+      "path": "requirements.txt",
+      "start": 1,
+      "code": "# django\nDjango>=5.0\nflask-cors==4\npandas\nscikit-learn[alldeps]\ntorch ; python_version > '3.9'\npsycopg2-binary\nboto3",
+      "hits": [
+       2
+      ],
+      "url": "https://github.com/ornek/analiz/blob/main/requirements.txt#L2"
+     }
+    ]
+   },
+   {
+    "id": "code-19",
+    "text": "Pandas",
+    "status": "verified",
+    "skills": [
+     "Pandas"
+    ],
+    "snippets": [
+     {
+      "repo": "analiz",
+      "path": "requirements.txt",
+      "start": 1,
+      "code": "# django\nDjango>=5.0\nflask-cors==4\npandas\nscikit-learn[alldeps]\ntorch ; python_version > '3.9'\npsycopg2-binary\nboto3",
+      "hits": [
+       4
+      ],
+      "url": "https://github.com/ornek/analiz/blob/main/requirements.txt#L4"
+     }
+    ]
+   },
+   {
+    "id": "code-20",
+    "text": "PyTorch",
+    "status": "verified",
+    "skills": [
+     "PyTorch"
+    ],
+    "snippets": [
+     {
+      "repo": "analiz",
+      "path": "requirements.txt",
+      "start": 3,
+      "code": "flask-cors==4\npandas\nscikit-learn[alldeps]\ntorch ; python_version > '3.9'\npsycopg2-binary\nboto3",
+      "hits": [
+       6
+      ],
+      "url": "https://github.com/ornek/analiz/blob/main/requirements.txt#L6"
+     }
+    ]
+   },
+   {
+    "id": "code-21",
+    "text": "scikit-learn",
+    "status": "verified",
+    "skills": [
+     "scikit-learn"
+    ],
+    "snippets": [
+     {
+      "repo": "analiz",
+      "path": "requirements.txt",
+      "start": 2,
+      "code": "Django>=5.0\nflask-cors==4\npandas\nscikit-learn[alldeps]\ntorch ; python_version > '3.9'\npsycopg2-binary\nboto3",
+      "hits": [
+       5
+      ],
+      "url": "https://github.com/ornek/analiz/blob/main/requirements.txt#L5"
+     }
+    ]
+   },
+   {
+    "id": "code-22",
+    "text": "Spring Boot",
+    "status": "verified",
+    "skills": [
+     "Spring Boot"
+    ],
+    "snippets": [
+     {
+      "repo": "eski",
+      "path": "pom.xml",
+      "start": 1,
+      "code": "<project>\n  <parent><groupId>org.springframework.boot</groupId></parent>\n  <artifactId>mysql-connector-j</artifactId>\n  <artifactId>junit-jupiter</artifactId>\n</project>",
+      "hits": [
+       2
+      ],
+      "url": "https://github.com/ornek/eski/blob/main/pom.xml#L2"
+     }
+    ]
+   },
+   {
+    "id": "code-23",
+    "text": "Go",
+    "status": "verified",
+    "skills": [
+     "Go"
+    ],
+    "snippets": [
+     {
+      "repo": "arac",
+      "path": "go.mod",
+      "start": 1,
+      "code": "module x\n\nrequire (\n\tgithub.com/segmentio/kafka-go v0.4\n\tgithub.com/jackc/pgx/v5 v5.5\n\tgithub.com/golang-jwt/jwt/v5 v5\n)",
+      "hits": [
+       1
+      ],
+      "url": "https://github.com/ornek/arac/blob/main/go.mod#L1"
+     },
+     {
+      "repo": "arac",
+      "path": "cmd/main.go",
+      "start": 1,
+      "code": "package main",
+      "hits": [],
+      "url": "https://github.com/ornek/arac/blob/main/cmd/main.go"
+     }
+    ]
+   },
+   {
+    "id": "code-24",
+    "text": "Rust",
+    "status": "verified",
+    "skills": [
+     "Rust"
+    ],
+    "snippets": [
+     {
+      "repo": "sablon",
+      "path": "Cargo.toml",
+      "start": 1,
+      "code": "[package]",
+      "hits": [
+       1
+      ],
+      "url": "https://github.com/ornek/sablon/blob/main/Cargo.toml#L1"
+     }
+    ]
+   },
+   {
+    "id": "code-25",
+    "text": "PHP",
+    "status": "verified",
+    "skills": [
+     "PHP"
+    ],
+    "snippets": [
+     {
+      "repo": "sablon",
+      "path": "composer.json",
+      "start": 1,
+      "code": "{ \"require\": { \"laravel/framework\": \"^11\" } }",
+      "hits": [
+       1
+      ],
+      "url": "https://github.com/ornek/sablon/blob/main/composer.json#L1"
+     }
+    ]
+   },
+   {
+    "id": "code-26",
+    "text": "Laravel",
+    "status": "verified",
+    "skills": [
+     "Laravel"
+    ],
+    "snippets": [
+     {
+      "repo": "sablon",
+      "path": "composer.json",
+      "start": 1,
+      "code": "{ \"require\": { \"laravel/framework\": \"^11\" } }",
+      "hits": [
+       1
+      ],
+      "url": "https://github.com/ornek/sablon/blob/main/composer.json#L1"
+     }
+    ]
+   },
+   {
+    "id": "code-27",
+    "text": "Ruby",
+    "status": "verified",
+    "skills": [
+     "Ruby"
+    ],
+    "snippets": [
+     {
+      "repo": "sablon",
+      "path": "Gemfile",
+      "start": 1,
+      "code": "gem 'rails'",
+      "hits": [
+       1
+      ],
+      "url": "https://github.com/ornek/sablon/blob/main/Gemfile#L1"
+     }
+    ]
+   },
+   {
+    "id": "code-28",
+    "text": "SQL",
+    "status": "verified",
+    "skills": [
+     "SQL"
+    ],
+    "snippets": [
+     {
+      "repo": "servis",
+      "path": "db/001_tablolar.sql",
+      "start": 1,
+      "code": "-- CREATE TABLE eski\nCREATE TABLE Ilanlar (Id int);\ncreate index IX on Ilanlar(Id);\nSELECT 1",
+      "hits": [
+       2,
+       3,
+       4
+      ],
+      "url": "https://github.com/ornek/servis/blob/main/db/001_tablolar.sql#L2"
+     },
+     {
+      "repo": "servis",
+      "path": "src/Api/Api.csproj",
+      "start": 3,
+      "code": "    <TargetFramework>net8.0</TargetFramework>\n  </PropertyGroup>\n  <ItemGroup>\n    <PackageReference Include=\"Microsoft.EntityFrameworkCore.SqlServer\" Version=\"8.0.1\" />\n    <PackageReference Include=\"MediatR\" Version=\"8.0.1\" />\n    <PackageReference Include=\"StackExchange.Redis\" Version=\"8.0.1\" />\n    <PackageReference Include=\"Confluent.Kafka\" Version=\"8.0.1\" />\n    <PackageReference Include=\"Microsoft.AspNetCore.Authentication.JwtBearer\" Version=\"8.0.1\" />\n    <PackageReference Include=\"MongoDB.Driver\" Version=\"8.0.1\" />\n  </ItemGroup>\n</Project>",
+      "hits": [
+       6
+      ],
+      "url": "https://github.com/ornek/servis/blob/main/src/Api/Api.csproj#L6"
+     }
+    ]
+   },
+   {
+    "id": "code-29",
+    "text": "PostgreSQL",
+    "status": "verified",
+    "skills": [
+     "PostgreSQL"
+    ],
+    "snippets": [
+     {
+      "repo": "servis",
+      "path": "src/Domain/Domain.csproj",
+      "start": 3,
+      "code": "    <TargetFramework>net8.0</TargetFramework>\n  </PropertyGroup>\n  <ItemGroup>\n    <PackageReference Include=\"Npgsql.EntityFrameworkCore.PostgreSQL\" Version=\"8.0.1\" />\n  </ItemGroup>\n</Project>",
+      "hits": [
+       6
+      ],
+      "url": "https://github.com/ornek/servis/blob/main/src/Domain/Domain.csproj#L6"
+     },
+     {
+      "repo": "vitrin",
+      "path": "package.json",
+      "start": 7,
+      "code": "    \"@reduxjs/toolkit\": \"^1.2.3\",\n    \"@apollo/client\": \"^1.2.3\",\n    \"react-icons\": \"^1.2.3\",\n    \"pg\": \"^1.2.3\",\n    \"vitest\": \"^1.2.3\",\n    \"@aws-sdk/client-s3\": \"^1.2.3\"\n  }\n}",
+      "hits": [
+       10
+      ],
+      "url": "https://github.com/ornek/vitrin/blob/main/package.json#L10"
+     },
+     {
+      "repo": "analiz",
+      "path": "requirements.txt",
+      "start": 4,
+      "code": "pandas\nscikit-learn[alldeps]\ntorch ; python_version > '3.9'\npsycopg2-binary\nboto3",
+      "hits": [
+       7
+      ],
+      "url": "https://github.com/ornek/analiz/blob/main/requirements.txt#L7"
+     }
+    ]
+   },
+   {
+    "id": "code-30",
+    "text": "MySQL",
+    "status": "verified",
+    "skills": [
+     "MySQL"
+    ],
+    "snippets": [
+     {
+      "repo": "eski",
+      "path": "pom.xml",
+      "start": 1,
+      "code": "<project>\n  <parent><groupId>org.springframework.boot</groupId></parent>\n  <artifactId>mysql-connector-j</artifactId>\n  <artifactId>junit-jupiter</artifactId>\n</project>",
+      "hits": [
+       3
+      ],
+      "url": "https://github.com/ornek/eski/blob/main/pom.xml#L3"
+     }
+    ]
+   },
+   {
+    "id": "code-31",
+    "text": "SQLite",
+    "status": "verified",
+    "skills": [
+     "SQLite"
+    ],
+    "snippets": [
+     {
+      "repo": "mobil",
+      "path": "pubspec.yaml",
+      "start": 4,
+      "code": "dependencies:\n  flutter:\n    sdk: flutter\n  sqflite: ^2.3.0\n  firebase_core: ^3.0.0\ndev_dependencies:\n  flutter_test:\n    sdk: flutter",
+      "hits": [
+       7
+      ],
+      "url": "https://github.com/ornek/mobil/blob/main/pubspec.yaml#L7"
+     }
+    ]
+   },
+   {
+    "id": "code-32",
+    "text": "MongoDB",
+    "status": "verified",
+    "skills": [
+     "MongoDB"
+    ],
+    "snippets": [
+     {
+      "repo": "servis",
+      "path": "src/Api/Api.csproj",
+      "start": 8,
+      "code": "    <PackageReference Include=\"StackExchange.Redis\" Version=\"8.0.1\" />\n    <PackageReference Include=\"Confluent.Kafka\" Version=\"8.0.1\" />\n    <PackageReference Include=\"Microsoft.AspNetCore.Authentication.JwtBearer\" Version=\"8.0.1\" />\n    <PackageReference Include=\"MongoDB.Driver\" Version=\"8.0.1\" />\n  </ItemGroup>\n</Project>",
+      "hits": [
+       11
+      ],
+      "url": "https://github.com/ornek/servis/blob/main/src/Api/Api.csproj#L11"
+     },
+     {
+      "repo": "sunucu",
+      "path": "package.json",
+      "start": 2,
+      "code": "  \"name\": \"react\",\n  \"dependencies\": {\n    \"express\": \"workspace:*\",\n    \"mongoose\": \"^1.2.3\",\n    \"ioredis\": \"^1.2.3\",\n    \"jsonwebtoken\": \"^1.2.3\",\n    \"socket.io\": \"^1.2.3\"\n  }\n}",
+      "hits": [
+       5
+      ],
+      "url": "https://github.com/ornek/sunucu/blob/main/package.json#L5"
+     }
+    ]
+   },
+   {
+    "id": "code-33",
+    "text": "Redis",
+    "status": "verified",
+    "skills": [
+     "Redis"
+    ],
+    "snippets": [
+     {
+      "repo": "servis",
+      "path": "src/Api/Api.csproj",
+      "start": 5,
+      "code": "  <ItemGroup>\n    <PackageReference Include=\"Microsoft.EntityFrameworkCore.SqlServer\" Version=\"8.0.1\" />\n    <PackageReference Include=\"MediatR\" Version=\"8.0.1\" />\n    <PackageReference Include=\"StackExchange.Redis\" Version=\"8.0.1\" />\n    <PackageReference Include=\"Confluent.Kafka\" Version=\"8.0.1\" />\n    <PackageReference Include=\"Microsoft.AspNetCore.Authentication.JwtBearer\" Version=\"8.0.1\" />\n    <PackageReference Include=\"MongoDB.Driver\" Version=\"8.0.1\" />\n  </ItemGroup>\n</Project>",
+      "hits": [
+       8
+      ],
+      "url": "https://github.com/ornek/servis/blob/main/src/Api/Api.csproj#L8"
+     },
+     {
+      "repo": "sunucu",
+      "path": "package.json",
+      "start": 3,
+      "code": "  \"dependencies\": {\n    \"express\": \"workspace:*\",\n    \"mongoose\": \"^1.2.3\",\n    \"ioredis\": \"^1.2.3\",\n    \"jsonwebtoken\": \"^1.2.3\",\n    \"socket.io\": \"^1.2.3\"\n  }\n}",
+      "hits": [
+       6
+      ],
+      "url": "https://github.com/ornek/sunucu/blob/main/package.json#L6"
+     }
+    ]
+   },
+   {
+    "id": "code-34",
+    "text": "Firebase",
+    "status": "verified",
+    "skills": [
+     "Firebase"
+    ],
+    "snippets": [
+     {
+      "repo": "mobil",
+      "path": "pubspec.yaml",
+      "start": 5,
+      "code": "  flutter:\n    sdk: flutter\n  sqflite: ^2.3.0\n  firebase_core: ^3.0.0\ndev_dependencies:\n  flutter_test:\n    sdk: flutter",
+      "hits": [
+       8
+      ],
+      "url": "https://github.com/ornek/mobil/blob/main/pubspec.yaml#L8"
+     }
+    ]
+   },
+   {
+    "id": "code-35",
+    "text": "Kafka",
+    "status": "verified",
+    "skills": [
+     "Kafka"
+    ],
+    "snippets": [
+     {
+      "repo": "servis",
+      "path": "src/Api/Api.csproj",
+      "start": 6,
+      "code": "    <PackageReference Include=\"Microsoft.EntityFrameworkCore.SqlServer\" Version=\"8.0.1\" />\n    <PackageReference Include=\"MediatR\" Version=\"8.0.1\" />\n    <PackageReference Include=\"StackExchange.Redis\" Version=\"8.0.1\" />\n    <PackageReference Include=\"Confluent.Kafka\" Version=\"8.0.1\" />\n    <PackageReference Include=\"Microsoft.AspNetCore.Authentication.JwtBearer\" Version=\"8.0.1\" />\n    <PackageReference Include=\"MongoDB.Driver\" Version=\"8.0.1\" />\n  </ItemGroup>\n</Project>",
+      "hits": [
+       9
+      ],
+      "url": "https://github.com/ornek/servis/blob/main/src/Api/Api.csproj#L9"
+     },
+     {
+      "repo": "arac",
+      "path": "go.mod",
+      "start": 1,
+      "code": "module x\n\nrequire (\n\tgithub.com/segmentio/kafka-go v0.4\n\tgithub.com/jackc/pgx/v5 v5.5\n\tgithub.com/golang-jwt/jwt/v5 v5\n)",
+      "hits": [
+       4
+      ],
+      "url": "https://github.com/ornek/arac/blob/main/go.mod#L4"
+     }
+    ]
+   },
+   {
+    "id": "code-36",
+    "text": "Docker",
+    "status": "verified",
+    "skills": [
+     "Docker"
+    ],
+    "snippets": [
+     {
+      "repo": "servis",
+      "path": "Dockerfile",
+      "start": 1,
+      "code": "# yorum\nFROM mcr.microsoft.com/dotnet/aspnet:8.0\nENV API_TOKEN=•••\nCOPY . .",
+      "hits": [
+       2
+      ],
+      "url": "https://github.com/ornek/servis/blob/main/Dockerfile#L2"
+     },
+     {
+      "repo": "sunucu",
+      "path": "Dockerfile",
+      "start": 1,
+      "code": "FROM node:20-alpine\nRUN npm ci",
+      "hits": [
+       1
+      ],
+      "url": "https://github.com/ornek/sunucu/blob/main/Dockerfile#L1"
+     }
+    ]
+   },
+   {
+    "id": "code-37",
+    "text": "Kubernetes",
+    "status": "verified",
+    "skills": [
+     "Kubernetes"
+    ],
+    "snippets": [
+     {
+      "repo": "servis",
+      "path": "deploy/api.yaml",
+      "start": 1,
+      "code": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: api",
+      "hits": [
+       2
+      ],
+      "url": "https://github.com/ornek/servis/blob/main/deploy/api.yaml#L2"
+     }
+    ]
+   },
+   {
+    "id": "code-38",
+    "text": "Terraform",
+    "status": "verified",
+    "skills": [
+     "Terraform"
+    ],
+    "snippets": [
+     {
+      "repo": "servis",
+      "path": "infra/main.tf",
+      "start": 1,
+      "code": "provider \"aws\" {\n  secret_key = •••\n}\nresource \"azurerm_resource_group\" \"rg\" {}",
+      "hits": [
+       1
+      ],
+      "url": "https://github.com/ornek/servis/blob/main/infra/main.tf#L1"
+     }
+    ]
+   },
+   {
+    "id": "code-39",
+    "text": "CI/CD",
+    "status": "verified",
+    "skills": [
+     "CI/CD"
+    ],
+    "snippets": [
+     {
+      "repo": "servis",
+      "path": ".github/workflows/ci.yml",
+      "start": 2,
+      "code": "jobs:\n  build:\n    steps:\n      - uses: actions/checkout@v4\n      - run: dotnet test",
+      "hits": [
+       5,
+       6
+      ],
+      "url": "https://github.com/ornek/servis/blob/main/.github/workflows/ci.yml#L5"
+     }
+    ]
+   },
+   {
+    "id": "code-40",
+    "text": "AWS",
+    "status": "verified",
+    "skills": [
+     "AWS"
+    ],
+    "snippets": [
+     {
+      "repo": "servis",
+      "path": "infra/main.tf",
+      "start": 1,
+      "code": "provider \"aws\" {\n  secret_key = •••\n}\nresource \"azurerm_resource_group\" \"rg\" {}",
+      "hits": [
+       1
+      ],
+      "url": "https://github.com/ornek/servis/blob/main/infra/main.tf#L1"
+     },
+     {
+      "repo": "vitrin",
+      "path": "package.json",
+      "start": 9,
+      "code": "    \"react-icons\": \"^1.2.3\",\n    \"pg\": \"^1.2.3\",\n    \"vitest\": \"^1.2.3\",\n    \"@aws-sdk/client-s3\": \"^1.2.3\"\n  }\n}",
+      "hits": [
+       12
+      ],
+      "url": "https://github.com/ornek/vitrin/blob/main/package.json#L12"
+     },
+     {
+      "repo": "analiz",
+      "path": "requirements.txt",
+      "start": 5,
+      "code": "scikit-learn[alldeps]\ntorch ; python_version > '3.9'\npsycopg2-binary\nboto3",
+      "hits": [
+       8
+      ],
+      "url": "https://github.com/ornek/analiz/blob/main/requirements.txt#L8"
+     }
+    ]
+   },
+   {
+    "id": "code-41",
+    "text": "Azure",
+    "status": "verified",
+    "skills": [
+     "Azure"
+    ],
+    "snippets": [
+     {
+      "repo": "servis",
+      "path": "infra/main.tf",
+      "start": 1,
+      "code": "provider \"aws\" {\n  secret_key = •••\n}\nresource \"azurerm_resource_group\" \"rg\" {}",
+      "hits": [
+       4
+      ],
+      "url": "https://github.com/ornek/servis/blob/main/infra/main.tf#L4"
+     }
+    ]
+   },
+   {
+    "id": "code-42",
+    "text": "JWT",
+    "status": "verified",
+    "skills": [
+     "JWT"
+    ],
+    "snippets": [
+     {
+      "repo": "servis",
+      "path": "src/Api/Api.csproj",
+      "start": 7,
+      "code": "    <PackageReference Include=\"MediatR\" Version=\"8.0.1\" />\n    <PackageReference Include=\"StackExchange.Redis\" Version=\"8.0.1\" />\n    <PackageReference Include=\"Confluent.Kafka\" Version=\"8.0.1\" />\n    <PackageReference Include=\"Microsoft.AspNetCore.Authentication.JwtBearer\" Version=\"8.0.1\" />\n    <PackageReference Include=\"MongoDB.Driver\" Version=\"8.0.1\" />\n  </ItemGroup>\n</Project>",
+      "hits": [
+       10
+      ],
+      "url": "https://github.com/ornek/servis/blob/main/src/Api/Api.csproj#L10"
+     },
+     {
+      "repo": "sunucu",
+      "path": "package.json",
+      "start": 4,
+      "code": "    \"express\": \"workspace:*\",\n    \"mongoose\": \"^1.2.3\",\n    \"ioredis\": \"^1.2.3\",\n    \"jsonwebtoken\": \"^1.2.3\",\n    \"socket.io\": \"^1.2.3\"\n  }\n}",
+      "hits": [
+       7
+      ],
+      "url": "https://github.com/ornek/sunucu/blob/main/package.json#L7"
+     },
+     {
+      "repo": "arac",
+      "path": "go.mod",
+      "start": 3,
+      "code": "require (\n\tgithub.com/segmentio/kafka-go v0.4\n\tgithub.com/jackc/pgx/v5 v5.5\n\tgithub.com/golang-jwt/jwt/v5 v5\n)",
+      "hits": [
+       6
+      ],
+      "url": "https://github.com/ornek/arac/blob/main/go.mod#L6"
+     }
+    ]
+   },
+   {
+    "id": "code-43",
+    "text": "Test",
+    "status": "verified",
+    "skills": [
+     "Test"
+    ],
+    "snippets": [
+     {
+      "repo": "servis",
+      "path": "tests/Api.Tests/Api.Tests.csproj",
+      "start": 3,
+      "code": "    <TargetFramework>net8.0</TargetFramework>\n  </PropertyGroup>\n  <ItemGroup>\n    <PackageReference Include=\"xunit\" Version=\"8.0.1\" />\n  </ItemGroup>\n</Project>",
+      "hits": [
+       6
+      ],
+      "url": "https://github.com/ornek/servis/blob/main/tests/Api.Tests/Api.Tests.csproj#L6"
+     },
+     {
+      "repo": "vitrin",
+      "path": "package.json",
+      "start": 8,
+      "code": "    \"@apollo/client\": \"^1.2.3\",\n    \"react-icons\": \"^1.2.3\",\n    \"pg\": \"^1.2.3\",\n    \"vitest\": \"^1.2.3\",\n    \"@aws-sdk/client-s3\": \"^1.2.3\"\n  }\n}",
+      "hits": [
+       11
+      ],
+      "url": "https://github.com/ornek/vitrin/blob/main/package.json#L11"
+     },
+     {
+      "repo": "eski",
+      "path": "pom.xml",
+      "start": 1,
+      "code": "<project>\n  <parent><groupId>org.springframework.boot</groupId></parent>\n  <artifactId>mysql-connector-j</artifactId>\n  <artifactId>junit-jupiter</artifactId>\n</project>",
+      "hits": [
+       4
+      ],
+      "url": "https://github.com/ornek/eski/blob/main/pom.xml#L4"
+     }
+    ]
+   },
+   {
+    "id": "code-44",
+    "text": "JavaScript",
+    "status": "partial",
+    "skills": [
+     "JavaScript"
+    ],
+    "snippets": [
+     {
+      "repo": "vitrin",
+      "path": "package.json",
+      "start": 1,
+      "code": "{\n  \"name\": \"react\",\n  \"dependencies\": {\n    \"next\": \"^1.2.3\",\n    \"react\": \"^1.2.3\",\n    \"tailwindcss\": \"^1.2.3\",\n    \"@reduxjs/toolkit\": \"^1.2.3\",\n    \"@apollo/client\": \"^1.2.3\",\n    \"react-icons\": \"^1.2.3\",\n    \"pg\": \"^1.2.3\",\n    \"vitest\": \"^1.2.3\",\n    \"@aws-sdk/client-s3\": \"^1.2.3\"\n  }\n}",
+      "hits": [
+       1
+      ],
+      "url": "https://github.com/ornek/vitrin/blob/main/package.json#L1"
+     },
+     {
+      "repo": "vitrin",
+      "path": "node_modules/express/package.json",
+      "start": 1,
+      "code": "{\n  \"name\": \"react\",\n  \"dependencies\": {\n    \"express\": \"^1.2.3\"\n  }\n}",
+      "hits": [
+       1
+      ],
+      "url": "https://github.com/ornek/vitrin/blob/main/node_modules/express/package.json#L1"
+     },
+     {
+      "repo": "sunucu",
+      "path": "package.json",
+      "start": 1,
+      "code": "{\n  \"name\": \"react\",\n  \"dependencies\": {\n    \"express\": \"workspace:*\",\n    \"mongoose\": \"^1.2.3\",\n    \"ioredis\": \"^1.2.3\",\n    \"jsonwebtoken\": \"^1.2.3\",\n    \"socket.io\": \"^1.2.3\"\n  }\n}",
+      "hits": [
+       1
+      ],
+      "url": "https://github.com/ornek/sunucu/blob/main/package.json#L1"
+     }
+    ]
+   },
+   {
+    "id": "code-45",
+    "text": "Java",
+    "status": "partial",
+    "skills": [
+     "Java"
+    ],
+    "snippets": [
+     {
+      "repo": "eski",
+      "path": "pom.xml",
+      "start": 1,
+      "code": "<project>\n  <parent><groupId>org.springframework.boot</groupId></parent>\n  <artifactId>mysql-connector-j</artifactId>\n  <artifactId>junit-jupiter</artifactId>\n</project>",
+      "hits": [
+       1
+      ],
+      "url": "https://github.com/ornek/eski/blob/main/pom.xml#L1"
+     },
+     {
+      "repo": "eski",
+      "path": "src/main/java/App.java",
+      "start": 1,
+      "code": "class App {\n  String uzun = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n}",
+      "hits": [],
+      "url": "https://github.com/ornek/eski/blob/main/src/main/java/App.java"
+     }
+    ]
+   },
+   {
+    "id": "code-46",
+    "text": "C++",
+    "status": "partial",
+    "skills": [
+     "C++"
+    ],
+    "snippets": [
+     {
+      "repo": "sablon",
+      "path": "CMakeLists.txt",
+      "start": 1,
+      "code": "project(x)",
+      "hits": [
+       1
+      ],
+      "url": "https://github.com/ornek/sablon/blob/main/CMakeLists.txt#L1"
+     },
+     {
+      "repo": "sablon",
+      "path": "a.cpp",
+      "start": 1,
+      "code": "#include <x>\nint main(){}",
+      "hits": [],
+      "url": "https://github.com/ornek/sablon/blob/main/a.cpp"
+     }
+    ]
+   },
+   {
+    "id": "code-47",
+    "text": "RabbitMQ",
+    "status": "partial",
+    "skills": [
+     "RabbitMQ"
+    ],
+    "snippets": [
+     {
+      "repo": "servis",
+      "path": "docker-compose.yml",
+      "start": 4,
+      "code": "    environment:\n      POSTGRES_PASSWORD: •••\n  mq:\n    image: rabbitmq:3\n  cache:\n    image: docker.io/library/redis:7",
+      "hits": [
+       7
+      ],
+      "url": "https://github.com/ornek/servis/blob/main/docker-compose.yml#L7"
+     }
+    ]
+   }
+  ],
+  "extra": [],
+  "timeline": [
+   {
+    "skill": "Test",
+    "from": 1625302800000,
+    "to": 1797930000000,
+    "repos": [
+     "servis",
+     "vitrin",
+     "eski"
+    ]
+   },
+   {
+    "skill": "MySQL",
+    "from": 1625302800000,
+    "to": 1720342800000,
+    "repos": [
+     "eski"
+    ]
+   },
+   {
+    "skill": "Spring Boot",
+    "from": 1625302800000,
+    "to": 1720342800000,
+    "repos": [
+     "eski"
+    ]
+   },
+   {
+    "skill": "AWS",
+    "from": 1694422800000,
+    "to": 1797930000000,
+    "repos": [
+     "servis",
+     "vitrin",
+     "analiz"
+    ]
+   },
+   {
+    "skill": "PostgreSQL",
+    "from": 1694422800000,
+    "to": 1797930000000,
+    "repos": [
+     "servis",
+     "vitrin",
+     "analiz",
+     "arac"
+    ]
+   },
+   {
+    "skill": "Django",
+    "from": 1694422800000,
+    "to": 1780822800000,
+    "repos": [
+     "analiz"
+    ]
+   },
+   {
+    "skill": "Pandas",
+    "from": 1694422800000,
+    "to": 1780822800000,
+    "repos": [
+     "analiz"
+    ]
+   },
+   {
+    "skill": "Python",
+    "from": 1694422800000,
+    "to": 1780822800000,
+    "repos": [
+     "analiz"
+    ]
+   },
+   {
+    "skill": "PyTorch",
+    "from": 1694422800000,
+    "to": 1780822800000,
+    "repos": [
+     "analiz"
+    ]
+   },
+   {
+    "skill": "scikit-learn",
+    "from": 1694422800000,
+    "to": 1780822800000,
+    "repos": [
+     "analiz"
+    ]
+   },
+   {
+    "skill": ".NET",
+    "from": 1737622800000,
+    "to": 1797930000000,
+    "repos": [
+     "servis"
+    ]
+   },
+   {
+    "skill": "Azure",
+    "from": 1737622800000,
+    "to": 1797930000000,
+    "repos": [
+     "servis"
+    ]
+   },
+   {
+    "skill": "C#",
+    "from": 1737622800000,
+    "to": 1797930000000,
+    "repos": [
+     "servis"
+    ]
+   },
+   {
+    "skill": "CI/CD",
+    "from": 1737622800000,
+    "to": 1797930000000,
+    "repos": [
+     "servis"
+    ]
+   },
+   {
+    "skill": "CQRS",
+    "from": 1737622800000,
+    "to": 1797930000000,
+    "repos": [
+     "servis"
+    ]
+   },
+   {
+    "skill": "Docker",
+    "from": 1737622800000,
+    "to": 1797930000000,
+    "repos": [
+     "servis",
+     "sunucu"
+    ]
+   },
+   {
+    "skill": "Entity Framework",
+    "from": 1737622800000,
+    "to": 1797930000000,
+    "repos": [
+     "servis"
+    ]
+   },
+   {
+    "skill": "JWT",
+    "from": 1737622800000,
+    "to": 1797930000000,
+    "repos": [
+     "servis",
+     "sunucu",
+     "arac"
+    ]
+   },
+   {
+    "skill": "Kafka",
+    "from": 1737622800000,
+    "to": 1797930000000,
+    "repos": [
+     "servis",
+     "arac"
+    ]
+   },
+   {
+    "skill": "Kubernetes",
+    "from": 1737622800000,
+    "to": 1797930000000,
+    "repos": [
+     "servis"
+    ]
+   },
+   {
+    "skill": "MongoDB",
+    "from": 1737622800000,
+    "to": 1797930000000,
+    "repos": [
+     "servis",
+     "sunucu"
+    ]
+   },
+   {
+    "skill": "Redis",
+    "from": 1737622800000,
+    "to": 1797930000000,
+    "repos": [
+     "servis",
+     "sunucu"
+    ]
+   },
+   {
+    "skill": "SQL",
+    "from": 1737622800000,
+    "to": 1797930000000,
+    "repos": [
+     "servis"
+    ]
+   },
+   {
+    "skill": "Terraform",
+    "from": 1737622800000,
+    "to": 1797930000000,
+    "repos": [
+     "servis"
+    ]
+   },
+   {
+    "skill": "Dart",
+    "from": 1754902800000,
+    "to": 1787734800000,
+    "repos": [
+     "mobil"
+    ]
+   },
+   {
+    "skill": "Firebase",
+    "from": 1754902800000,
+    "to": 1787734800000,
+    "repos": [
+     "mobil"
+    ]
+   },
+   {
+    "skill": "Flutter",
+    "from": 1754902800000,
+    "to": 1787734800000,
+    "repos": [
+     "mobil"
+    ]
+   },
+   {
+    "skill": "SQLite",
+    "from": 1754902800000,
+    "to": 1787734800000,
+    "repos": [
+     "mobil"
+    ]
+   },
+   {
+    "skill": "Express",
+    "from": 1772182800000,
+    "to": 1794646800000,
+    "repos": [
+     "vitrin",
+     "sunucu"
+    ]
+   },
+   {
+    "skill": "GraphQL",
+    "from": 1772182800000,
+    "to": 1794646800000,
+    "repos": [
+     "vitrin",
+     "sunucu"
+    ]
+   },
+   {
+    "skill": "HTML/CSS",
+    "from": 1772182800000,
+    "to": 1794646800000,
+    "repos": [
+     "vitrin",
+     "sablon"
+    ]
+   },
+   {
+    "skill": "Next.js",
+    "from": 1772182800000,
+    "to": 1794646800000,
+    "repos": [
+     "vitrin"
+    ]
+   },
+   {
+    "skill": "Node.js",
+    "from": 1772182800000,
+    "to": 1794646800000,
+    "repos": [
+     "vitrin",
+     "sunucu"
+    ]
+   },
+   {
+    "skill": "React",
+    "from": 1772182800000,
+    "to": 1794646800000,
+    "repos": [
+     "vitrin"
+    ]
+   },
+   {
+    "skill": "Redux",
+    "from": 1772182800000,
+    "to": 1794646800000,
+    "repos": [
+     "vitrin"
+    ]
+   },
+   {
+    "skill": "Tailwind CSS",
+    "from": 1772182800000,
+    "to": 1794646800000,
+    "repos": [
+     "vitrin"
+    ]
+   },
+   {
+    "skill": "TypeScript",
+    "from": 1772182800000,
+    "to": 1794646800000,
+    "repos": [
+     "vitrin"
+    ]
+   },
+   {
+    "skill": "Laravel",
+    "from": 1793782800000,
+    "to": 1793782800000,
+    "repos": [
+     "sablon"
+    ]
+   },
+   {
+    "skill": "PHP",
+    "from": 1793782800000,
+    "to": 1793782800000,
+    "repos": [
+     "sablon"
+    ]
+   },
+   {
+    "skill": "Ruby",
+    "from": 1793782800000,
+    "to": 1793782800000,
+    "repos": [
+     "sablon"
+    ]
+   },
+   {
+    "skill": "Rust",
+    "from": 1793782800000,
+    "to": 1793782800000,
+    "repos": [
+     "sablon"
+    ]
+   },
+   {
+    "skill": "Unity",
+    "from": 1793782800000,
+    "to": 1793782800000,
+    "repos": [
+     "sablon"
+    ]
+   },
+   {
+    "skill": "Go",
+    "from": 1796374800000,
+    "to": 1797238800000,
+    "repos": [
+     "arac"
+    ]
+   }
+  ],
+  "repos": [
+   {
+    "name": "servis",
+    "language": "C#",
+    "color": "#4f9d4a",
+    "commits": 214,
+    "description": "Türkçe açıklama"
+   },
+   {
+    "name": "vitrin",
+    "language": "TypeScript",
+    "color": "#4b8bd4",
+    "commits": 91,
+    "description": ""
+   },
+   {
+    "name": "mobil",
+    "language": "Dart",
+    "color": "#29a9a1",
+    "commits": 60,
+    "description": ""
+   },
+   {
+    "name": "sunucu",
+    "language": "JavaScript",
+    "color": "#cdb94a",
+    "commits": 12,
+    "description": ""
+   },
+   {
+    "name": "analiz",
+    "language": "Python",
+    "color": "#5b8fc7",
+    "commits": 4,
+    "description": ""
+   }
+  ],
+  "experience": [],
+  "education": [],
+  "languages": [],
+  "live": {
+   "at": 1798102800000,
+   "cv": false,
+   "repos": 8,
+   "eligible": 8,
+   "files": 36,
+   "signals": [
+    "manifest",
+    "layers",
+    "tests",
+    "ci",
+    "container",
+    "schema"
+   ]
+  }
+ },
+ "jobs": [
+  {
+   "stack": [
+    "asp.net core",
+    "K8s",
+    "Elixir"
+   ],
+   "weights": {
+    "lang": 45,
+    "arch": 30,
+    "act": 25
+   },
+   "score": 85
+  },
+  {
+   "stack": [
+    "React",
+    "typescript",
+    "sql server",
+    "Swift"
+   ],
+   "weights": {
+    "lang": 60,
+    "arch": 20,
+    "act": 20
+   },
+   "score": 85
+  },
+  {
+   "stack": [],
+   "weights": {
+    "lang": 0,
+    "arch": 0,
+    "act": 0
+   },
+   "score": 0
+  }
+ ]
+}

@@ -12,4 +12,9 @@
     <PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
   </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Services\Evidence\skills.json" LogicalName="skills.json" />
+    <Content Remove="Services\Evidence\skills.json" />
+  </ItemGroup>
 </Project>

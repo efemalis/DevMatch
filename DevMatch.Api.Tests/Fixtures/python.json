@@ -1,0 +1,338 @@
+{
+ "now": 1798102800000,
+ "snapshot": {
+  "login": "ornek",
+  "name": "Örnek Kişi",
+  "bio": "",
+  "location": "İzmir",
+  "eligible": 1,
+  "repos": [
+   {
+    "name": "analiz",
+    "branch": "main",
+    "language": "Python",
+    "description": "",
+    "commits": 4,
+    "createdAt": 1694422800000,
+    "pushedAt": 1780822800000,
+    "paths": [
+     "requirements.txt",
+     "a.py",
+     "b.py",
+     "notebooks/x.ipynb"
+    ],
+    "files": [
+     {
+      "path": "a.py",
+      "text": "SECRET_KEY = 'x'\nprint('ı İ i I')\n"
+     },
+     {
+      "path": "requirements.txt",
+      "text": "# django\nDjango>=5.0\nflask-cors==4\npandas\nscikit-learn[alldeps]\ntorch ; python_version > '3.9'\npsycopg2-binary\nboto3\n"
+     }
+    ]
+   }
+  ]
+ },
+ "claims": [],
+ "picks": [
+  [
+   "requirements.txt"
+  ]
+ ],
+ "report": {
+  "id": "me",
+  "name": "Örnek Kişi",
+  "title": "Python Developer",
+  "location": "İzmir",
+  "github": "ornek",
+  "email": "",
+  "phone": "",
+  "bio": "",
+  "lastCommitDays": 200,
+  "commitsLastYear": 4,
+  "archScore": 15,
+  "actScore": 1,
+  "claims": [
+   {
+    "id": "code-1",
+    "text": "Python",
+    "status": "verified",
+    "skills": [
+     "Python"
+    ],
+    "snippets": [
+     {
+      "repo": "analiz",
+      "path": "requirements.txt",
+      "start": 1,
+      "code": "# django\nDjango>=5.0\nflask-cors==4\npandas\nscikit-learn[alldeps]\ntorch ; python_version > '3.9'\npsycopg2-binary\nboto3",
+      "hits": [
+       1
+      ],
+      "url": "https://github.com/ornek/analiz/blob/main/requirements.txt#L1"
+     }
+    ]
+   },
+   {
+    "id": "code-2",
+    "text": "Django",
+    "status": "verified",
+    "skills": [
+     "Django"
+    ],
+    "snippets": [
+     {
+      "repo": "analiz",
+      "path": "requirements.txt",
+      "start": 1,
+      "code": "# django\nDjango>=5.0\nflask-cors==4\npandas\nscikit-learn[alldeps]\ntorch ; python_version > '3.9'\npsycopg2-binary\nboto3",
+      "hits": [
+       2
+      ],
+      "url": "https://github.com/ornek/analiz/blob/main/requirements.txt#L2"
+     }
+    ]
+   },
+   {
+    "id": "code-3",
+    "text": "Pandas",
+    "status": "verified",
+    "skills": [
+     "Pandas"
+    ],
+    "snippets": [
+     {
+      "repo": "analiz",
+      "path": "requirements.txt",
+      "start": 1,
+      "code": "# django\nDjango>=5.0\nflask-cors==4\npandas\nscikit-learn[alldeps]\ntorch ; python_version > '3.9'\npsycopg2-binary\nboto3",
+      "hits": [
+       4
+      ],
+      "url": "https://github.com/ornek/analiz/blob/main/requirements.txt#L4"
+     }
+    ]
+   },
+   {
+    "id": "code-4",
+    "text": "PyTorch",
+    "status": "verified",
+    "skills": [
+     "PyTorch"
+    ],
+    "snippets": [
+     {
+      "repo": "analiz",
+      "path": "requirements.txt",
+      "start": 3,
+      "code": "flask-cors==4\npandas\nscikit-learn[alldeps]\ntorch ; python_version > '3.9'\npsycopg2-binary\nboto3",
+      "hits": [
+       6
+      ],
+      "url": "https://github.com/ornek/analiz/blob/main/requirements.txt#L6"
+     }
+    ]
+   },
+   {
+    "id": "code-5",
+    "text": "scikit-learn",
+    "status": "verified",
+    "skills": [
+     "scikit-learn"
+    ],
+    "snippets": [
+     {
+      "repo": "analiz",
+      "path": "requirements.txt",
+      "start": 2,
+      "code": "Django>=5.0\nflask-cors==4\npandas\nscikit-learn[alldeps]\ntorch ; python_version > '3.9'\npsycopg2-binary\nboto3",
+      "hits": [
+       5
+      ],
+      "url": "https://github.com/ornek/analiz/blob/main/requirements.txt#L5"
+     }
+    ]
+   },
+   {
+    "id": "code-6",
+    "text": "PostgreSQL",
+    "status": "verified",
+    "skills": [
+     "PostgreSQL"
+    ],
+    "snippets": [
+     {
+      "repo": "analiz",
+      "path": "requirements.txt",
+      "start": 4,
+      "code": "pandas\nscikit-learn[alldeps]\ntorch ; python_version > '3.9'\npsycopg2-binary\nboto3",
+      "hits": [
+       7
+      ],
+      "url": "https://github.com/ornek/analiz/blob/main/requirements.txt#L7"
+     }
+    ]
+   },
+   {
+    "id": "code-7",
+    "text": "AWS",
+    "status": "verified",
+    "skills": [
+     "AWS"
+    ],
+    "snippets": [
+     {
+      "repo": "analiz",
+      "path": "requirements.txt",
+      "start": 5,
+      "code": "scikit-learn[alldeps]\ntorch ; python_version > '3.9'\npsycopg2-binary\nboto3",
+      "hits": [
+       8
+      ],
+      "url": "https://github.com/ornek/analiz/blob/main/requirements.txt#L8"
+     }
+    ]
+   },
+   {
+    "id": "code-8",
+    "text": "SQL",
+    "status": "partial",
+    "skills": [
+     "SQL"
+    ],
+    "snippets": [
+     {
+      "repo": "analiz",
+      "path": "requirements.txt",
+      "start": 4,
+      "code": "pandas\nscikit-learn[alldeps]\ntorch ; python_version > '3.9'\npsycopg2-binary\nboto3",
+      "hits": [
+       7
+      ],
+      "url": "https://github.com/ornek/analiz/blob/main/requirements.txt#L7"
+     }
+    ]
+   }
+  ],
+  "extra": [],
+  "timeline": [
+   {
+    "skill": "AWS",
+    "from": 1694422800000,
+    "to": 1780822800000,
+    "repos": [
+     "analiz"
+    ]
+   },
+   {
+    "skill": "Django",
+    "from": 1694422800000,
+    "to": 1780822800000,
+    "repos": [
+     "analiz"
+    ]
+   },
+   {
+    "skill": "Pandas",
+    "from": 1694422800000,
+    "to": 1780822800000,
+    "repos": [
+     "analiz"
+    ]
+   },
+   {
+    "skill": "PostgreSQL",
+    "from": 1694422800000,
+    "to": 1780822800000,
+    "repos": [
+     "analiz"
+    ]
+   },
+   {
+    "skill": "Python",
+    "from": 1694422800000,
+    "to": 1780822800000,
+    "repos": [
+     "analiz"
+    ]
+   },
+   {
+    "skill": "PyTorch",
+    "from": 1694422800000,
+    "to": 1780822800000,
+    "repos": [
+     "analiz"
+    ]
+   },
+   {
+    "skill": "scikit-learn",
+    "from": 1694422800000,
+    "to": 1780822800000,
+    "repos": [
+     "analiz"
+    ]
+   }
+  ],
+  "repos": [
+   {
+    "name": "analiz",
+    "language": "Python",
+    "color": "#5b8fc7",
+    "commits": 4,
+    "description": ""
+   }
+  ],
+  "experience": [],
+  "education": [],
+  "languages": [],
+  "live": {
+   "at": 1798102800000,
+   "cv": false,
+   "repos": 1,
+   "eligible": 1,
+   "files": 2,
+   "signals": [
+    "manifest"
+   ]
+  }
+ },
+ "jobs": [
+  {
+   "stack": [
+    "asp.net core",
+    "K8s",
+    "Elixir"
+   ],
+   "weights": {
+    "lang": 45,
+    "arch": 30,
+    "act": 25
+   },
+   "score": 5
+  },
+  {
+   "stack": [
+    "React",
+    "typescript",
+    "sql server",
+    "Swift"
+   ],
+   "weights": {
+    "lang": 60,
+    "arch": 20,
+    "act": 20
+   },
+   "score": 11
+  },
+  {
+   "stack": [],
+   "weights": {
+    "lang": 0,
+    "arch": 0,
+    "act": 0
+   },
+   "score": 0
+  }
+ ]
+}

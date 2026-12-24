@@ -5,6 +5,7 @@
 *.user
 *.suo
 appsettings.Development.json
+appsettings.Local.json
 
 # Flutter / Dart
 **/build/
