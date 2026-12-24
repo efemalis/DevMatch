@@ -24,6 +24,14 @@ http.Response _json(Object body, [int status = 200]) => http.Response.bytes(
       headers: {'content-type': 'application/json; charset=utf-8'},
     );
 
+// ApiService tek bir istemci saklar; her test onun yanıtlayıcısını değiştirir.
+late Future<http.Response> Function(http.Request) _handler;
+final _shared = MockClient((req) => _handler(req));
+http.Client _mock(Future<http.Response> Function(http.Request) handler) {
+  _handler = handler;
+  return _shared;
+}
+
 void main() {
   // Testin varsayılan yazı tipi gerçeğinden çok geniş olduğu için satırlar taşar.
   setUpAll(() => (FontLoader('Outfit')
@@ -32,7 +40,7 @@ void main() {
 
   test('analiz, sunucu bitirene kadar beklenir', () async {
     var asked = 0;
-    final client = MockClient((req) async {
+    final client = _mock((req) async {
       if (req.method == 'POST') return _json({'jobId': 'is-1'}, 202);
       expect(req.url.path, '/api/analysis/is-1');
       asked++;
@@ -53,7 +61,7 @@ void main() {
   });
 
   test('başarısız analizin nedeni gösterilir', () async {
-    final client = MockClient((req) async => req.method == 'POST'
+    final client = _mock((req) async => req.method == 'POST'
         ? _json({'jobId': 'is-1'}, 202)
         : _json({'status': 'Failed', 'errorMessage': 'GitHub API hatası: 404'}));
     final (ok, _, message) = await http.runWithClient(
@@ -71,7 +79,7 @@ void main() {
           : 'gönderilemeyen başvuru iletilmiş görünmez',
       (tester) async {
         final posts = <String>[];
-        final client = MockClient((req) async {
+        final client = _mock((req) async {
           if (req.method == 'POST') {
             posts.add('${req.url.path} ${req.body}');
             return accepted
@@ -116,7 +124,7 @@ void main() {
           : 'gönderilemeyen davet gönderilmiş görünmez',
       (tester) async {
         final sent = <Map<String, dynamic>>[];
-        final client = MockClient((req) async {
+        final client = _mock((req) async {
           final path = req.url.path;
           if (req.method == 'POST' && path.endsWith('/invites')) {
             final body = jsonDecode(req.body) as Map<String, dynamic>;
@@ -178,4 +186,18 @@ void main() {
       },
     );
   }
+
+  test('demo modunda analiz ve başvuru da çalışır', () async {
+    ApiService.enterDemoMode(isCompany: false);
+    addTearDown(() => ApiService.demoMode.value = false);
+    final (ok, data, _) =
+        await ApiService.runAnalysis(gitHubUsername: 'ornek', cvText: '');
+    expect(ok, isTrue);
+    expect(data?['reposScanned'], 6);
+
+    final job = (await ApiService.getDiscoveryJobs()).first['id'] as String;
+    expect((await ApiService.applyToJob(job)).$1, isTrue);
+    expect((await ApiService.applyToJob(job)).$1, isFalse);
+    expect(await ApiService.getAppliedJobIds(), {job});
+  });
 }

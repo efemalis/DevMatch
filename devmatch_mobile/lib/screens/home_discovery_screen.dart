@@ -643,9 +643,12 @@ class _HomeDiscoveryScreenState extends State<HomeDiscoveryScreen> {
                                 final liveItem = MatchProfileItem(
                                   id: data['jobId']?.toString() ?? 'live',
                                   name: '@${data['gitHubUsername']}',
-                                  role:
-                                      'Canlı GitHub Doğrulaması (${data['reposScanned']} Repo)',
-                                  location: 'GitHub Public API',
+                                  role: ApiService.isDemo
+                                      ? 'Demo modu · örnek analiz sonucu'
+                                      : 'Canlı GitHub Doğrulaması (${data['reposScanned']} Repo)',
+                                  location: ApiService.isDemo
+                                      ? 'Örnek veri'
+                                      : 'GitHub Public API',
                                   langScore:
                                       (scores['langScore'] as num).toInt(),
                                   archScore:

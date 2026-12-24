@@ -1,0 +1,72 @@
+name: Android APK
+
+on:
+  push:
+    paths:
+      - 'devmatch_mobile/**'
+      - '.github/workflows/android-apk.yml'
+  workflow_dispatch:
+    inputs:
+      api_base_url:
+        description: 'Varsayılan API adresi (uygulama içinden de değiştirilebilir)'
+        required: false
+        default: 'http://localhost:5000/api'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: devmatch_mobile
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+          cache-dependency-path: |
+            devmatch_mobile/android/*.gradle*
+            devmatch_mobile/android/gradle/wrapper/gradle-wrapper.properties
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - run: flutter --version
+      - run: flutter pub get
+
+      - name: Build release APK
+        # Maven Central zaman zaman 429 (Too Many Requests) döndürüyor; bekleyip tekrar dene.
+        run: |
+          for attempt in 1 2 3; do
+            flutter build apk --release \
+              --dart-define=API_BASE_URL=${{ github.event.inputs.api_base_url || 'http://localhost:5000/api' }} \
+              && exit 0
+            echo "Derleme denemesi $attempt başarısız, 60 sn sonra tekrar denenecek."
+            sleep 60
+          done
+          exit 1
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: devmatch-apk
+          path: devmatch_mobile/build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 30
+
+      - name: Publish APK as GitHub Release (main only)
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp build/app/outputs/flutter-apk/app-release.apk DevMatch.apk
+          gh release delete apk-latest --yes --cleanup-tag || true
+          gh release create apk-latest DevMatch.apk \
+            --title "DevMatch APK" \
+            --notes "main dalından otomatik derlenen son Android APK." \
+            --target "${{ github.sha }}"
