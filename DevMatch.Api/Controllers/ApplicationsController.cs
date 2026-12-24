@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using DevMatch.Api.Data;
 using DevMatch.Api.Entities;
+using DevMatch.Api.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -66,6 +67,8 @@ public class ApplicationsController : ControllerBase
         };
 
         _db.JobApplications.Add(app);
+        // Şirket, mobilden gelen başvurunun bildirimini sitede de görür.
+        _db.WebNotices.Add(new WebNotice { UserId = job.CompanyId, Kind = "applied", CandidateId = devId, JobId = job.Id, At = WebStateBuilder.Now() });
         await _db.SaveChangesAsync();
 
         return Ok(app);

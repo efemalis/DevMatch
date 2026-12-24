@@ -19,6 +19,8 @@ builder.Services.AddScoped<WebStateBuilder>();
 builder.Services.AddSingleton<GitHubScanner>();
 builder.Services.AddSingleton<EvidenceScanQueue>();
 builder.Services.AddHostedService<EvidenceScanWorker>();
+builder.Services.AddSingleton<AnalysisQueue>();
+builder.Services.AddHostedService<AnalysisBackgroundWorker>();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {

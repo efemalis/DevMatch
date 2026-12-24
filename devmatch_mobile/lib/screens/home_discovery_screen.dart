@@ -67,6 +67,8 @@ class _HomeDiscoveryScreenState extends State<HomeDiscoveryScreen> {
   List<dynamic> _analysisHistory = [];
   bool _isLoadingHistory = false;
 
+  final Set<String> _applying = {};
+
   final List<String> _filters = ['Tümü', '%75+ Uyum', 'C#', 'Flutter', 'Go'];
 
   Color get _accent => widget.isCompany ? _hrAccent : _devAccent;
@@ -138,7 +140,10 @@ class _HomeDiscoveryScreenState extends State<HomeDiscoveryScreen> {
   }
 
   Future<void> _loadShortlists() async {
-    final ids = await ApiService.getShortlistIds(_activeUserId);
+    // Geliştiricide bu liste kaydedilenler değil, gönderilmiş başvurulardır.
+    final ids = widget.isCompany
+        ? await ApiService.getShortlistIds(_activeUserId)
+        : await ApiService.getAppliedJobIds();
     if (!mounted || ids.isEmpty) return;
     setState(() {
       for (final item in _sourceList) {
@@ -216,6 +221,21 @@ class _HomeDiscoveryScreenState extends State<HomeDiscoveryScreen> {
     }
   }
 
+  /// Gönderilen başvuru geri alınmaz.
+  Future<void> _apply(MatchProfileItem item) async {
+    if (item.shortlisted || _applying.contains(item.id)) return;
+    HapticFeedback.selectionClick();
+    _applying.add(item.id);
+    final (ok, message) = await ApiService.applyToJob(item.id);
+    _applying.remove(item.id);
+    if (!mounted) return;
+    if (ok) setState(() => item.shortlisted = true);
+    _showActionSnackBar(
+      ok ? '${item.name} ilanına başvurunuz iletildi.' : message,
+      error: !ok,
+    );
+  }
+
   Future<void> _logout() async {
     await ApiService.logout();
     if (!mounted) return;
@@ -256,13 +276,17 @@ class _HomeDiscoveryScreenState extends State<HomeDiscoveryScreen> {
     }
   }
 
-  void _showActionSnackBar(String message) {
+  void _showActionSnackBar(String message, {bool error = false}) {
     ScaffoldMessenger.of(context).clearSnackBars();
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Row(
           children: [
-            Icon(Icons.check_circle_rounded, color: _accent, size: 18),
+            Icon(
+              error ? Icons.error_outline_rounded : Icons.check_circle_rounded,
+              color: error ? _cRed : _accent,
+              size: 18,
+            ),
             const SizedBox(width: 10),
             Expanded(
               child: Text(message, style: _t(13, w: FontWeight.w500)),
@@ -863,89 +887,95 @@ class _HomeDiscoveryScreenState extends State<HomeDiscoveryScreen> {
                               ],
                             ),
                           ),
-                          Padding(
-                            padding: const EdgeInsets.fromLTRB(22, 10, 22, 24),
-                            child: GestureDetector(
-                              onTap: () async {
-                                if (!item.shortlisted) {
-                                  await _toggleSaved(item);
-                                  setSheetState(() {});
-                                }
-                                if (widget.isCompany) {
-                                  final alreadyExists = _invites.any(
-                                    (inv) => inv.candidateName == item.name,
-                                  );
-                                  if (!alreadyExists) {
-                                    final companyId = _activeUserId;
-                                    final companyName = ApiService
-                                            .currentUser?['fullName']
-                                            ?.toString() ??
-                                        'DevMatch Kurumsal İK';
-
-                                    final ok = await ApiService.createInvite(
-                                      companyId: companyId,
-                                      developerId:
-                                          'item.id,',
-                                      companyName: companyName,
-                                      candidateName: item.name,
-                                      roleTitle: item.role,
-                                      availableSlots: const [
-                                        '1 Aralık Salı • 14:00',
-                                        '2 Aralık Çarşamba • 11:00',
-                                        '3 Aralık Perşembe • 16:00',
-                                      ],
+                          // Canlı tarama sonucu bir ilan veya kayıtlı aday değildir.
+                          if (_sourceList.contains(item))
+                            Padding(
+                              padding: const EdgeInsets.fromLTRB(22, 10, 22, 24),
+                              child: GestureDetector(
+                                onTap: () async {
+                                  if (!widget.isCompany) {
+                                    if (item.shortlisted) return;
+                                    await _apply(item);
+                                    if (ctx.mounted) Navigator.of(ctx).pop();
+                                    return;
+                                  }
+                                  if (!item.shortlisted) {
+                                    await _toggleSaved(item);
+                                    setSheetState(() {});
+                                  }
+                                  if (widget.isCompany) {
+                                    final alreadyExists = _invites.any(
+                                      (inv) => inv.candidateName == item.name,
                                     );
-                                    if (ok) {
-                                      await _loadInvites();
+                                    if (!alreadyExists) {
+                                      final companyId = _activeUserId;
+                                      final companyName = ApiService
+                                              .currentUser?['fullName']
+                                              ?.toString() ??
+                                          'DevMatch Kurumsal İK';
+
+                                      final ok = await ApiService.createInvite(
+                                        companyId: companyId,
+                                        developerId:
+                                            'item.id,',
+                                        companyName: companyName,
+                                        candidateName: item.name,
+                                        roleTitle: item.role,
+                                        availableSlots: const [
+                                          '1 Aralık Salı • 14:00',
+                                          '2 Aralık Çarşamba • 11:00',
+                                          '3 Aralık Perşembe • 16:00',
+                                        ],
+                                      );
+                                      if (ok) {
+                                        await _loadInvites();
+                                      }
                                     }
                                   }
-                                }
-                                if (!ctx.mounted) return;
-                                Navigator.of(ctx).pop();
-                                _showActionSnackBar(
-                                  widget.isCompany
-                                      ? '${item.name} için mülakat daveti SQL Server\'a kaydedildi.'
-                                      : '${item.name} ilanına başvurunuz iletildi.',
-                                );
-                              },
-                              child: Container(
-                                width: double.infinity,
-                                height: 48,
-                                alignment: Alignment.center,
-                                decoration: BoxDecoration(
-                                  color: Colors.white,
-                                  borderRadius: BorderRadius.circular(14),
-                                ),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Icon(
-                                      item.shortlisted
-                                          ? Icons.check_rounded
-                                          : (widget.isCompany
-                                              ? Icons.calendar_month_rounded
-                                              : Icons.send_rounded),
-                                      size: 18,
-                                      color: const Color(0xFF0A0B0E),
-                                    ),
-                                    const SizedBox(width: 8),
-                                    Text(
-                                      widget.isCompany
-                                          ? (item.shortlisted
-                                              ? 'Mülakat Daveti Gönderildi'
-                                              : 'Mülakat Daveti Gönder')
-                                          : (item.shortlisted
-                                              ? 'Başvuru İletildi'
-                                              : 'Tek Tıkla Başvur'),
-                                      style: _t(14,
-                                          w: FontWeight.w600,
-                                          c: const Color(0xFF0A0B0E)),
-                                    ),
-                                  ],
+                                  if (!ctx.mounted) return;
+                                  Navigator.of(ctx).pop();
+                                  _showActionSnackBar(
+                                    '${item.name} için mülakat daveti SQL Server\'a kaydedildi.',
+                                  );
+                                },
+                                child: Container(
+                                  width: double.infinity,
+                                  height: 48,
+                                  alignment: Alignment.center,
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.circular(14),
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Icon(
+                                        item.shortlisted
+                                            ? Icons.check_rounded
+                                            : (widget.isCompany
+                                                ? Icons.calendar_month_rounded
+                                                : Icons.send_rounded),
+                                        size: 18,
+                                        color: const Color(0xFF0A0B0E),
+                                      ),
+                                      const SizedBox(width: 8),
+                                      Text(
+                                        widget.isCompany
+                                            ? (item.shortlisted
+                                                ? 'Mülakat Daveti Gönderildi'
+                                                : 'Mülakat Daveti Gönder')
+                                            : (item.shortlisted
+                                                ? 'Başvuru İletildi'
+                                                : 'Tek Tıkla Başvur'),
+                                        style: _t(14,
+                                            w: FontWeight.w600,
+                                            c: const Color(0xFF0A0B0E)),
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
                         ],
                       ),
                     ),
@@ -1424,7 +1454,8 @@ class _HomeDiscoveryScreenState extends State<HomeDiscoveryScreen> {
                   ),
                   const SizedBox(width: 8),
                   GestureDetector(
-                    onTap: () => _toggleSaved(item),
+                    onTap: () =>
+                        widget.isCompany ? _toggleSaved(item) : _apply(item),
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 200),
                       padding: const EdgeInsets.symmetric(

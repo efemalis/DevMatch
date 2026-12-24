@@ -12,17 +12,20 @@ public class AnalysisBackgroundWorker : BackgroundService
     private readonly AnalysisQueue _queue;
     private readonly IServiceScopeFactory _scopeFactory;
     private readonly IHttpClientFactory _httpFactory;
+    private readonly IConfiguration _config;
     private readonly ILogger<AnalysisBackgroundWorker> _logger;
 
     public AnalysisBackgroundWorker(
         AnalysisQueue queue,
         IServiceScopeFactory scopeFactory,
         IHttpClientFactory httpFactory,
+        IConfiguration config,
         ILogger<AnalysisBackgroundWorker> logger)
     {
         _queue = queue;
         _scopeFactory = scopeFactory;
         _httpFactory = httpFactory;
+        _config = config;
         _logger = logger;
     }
 
@@ -51,7 +54,7 @@ public class AnalysisBackgroundWorker : BackgroundService
         {
             var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
             var pending = await db.AnalysisJobs
-                .Where(j => j.Status == JobStatus.Queued || j.Status == JobStatus.Fetching)
+                .Where(j => j.Status != JobStatus.Done && j.Status != JobStatus.Failed)
                 .ToListAsync(stoppingToken);
 
             foreach (var j in pending)
@@ -83,9 +86,13 @@ public class AnalysisBackgroundWorker : BackgroundService
 
             var client = _httpFactory.CreateClient();
             client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("DevMatch", "2.0"));
+            var token = _config["GitHub:Token"];
+            if (!string.IsNullOrWhiteSpace(token))
+                client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token.Trim());
+            var api = _config["GitHub:ApiUrl"]?.TrimEnd('/') ?? "https://api.github.com";
 
             var response = await client.GetAsync(
-                $"https://api.github.com/users/{Uri.EscapeDataString(work.GitHubUsername)}/repos?sort=updated&per_page=30",
+                $"{api}/users/{Uri.EscapeDataString(work.GitHubUsername)}/repos?sort=updated&per_page=30",
                 ct);
 
             if (!response.IsSuccessStatusCode)
@@ -111,7 +118,7 @@ public class AnalysisBackgroundWorker : BackgroundService
                 try
                 {
                     var contentRes = await client.GetAsync(
-                        $"https://api.github.com/repos/{Uri.EscapeDataString(work.GitHubUsername)}/{Uri.EscapeDataString(repo.Name)}/contents",
+                        $"{api}/repos/{Uri.EscapeDataString(work.GitHubUsername)}/{Uri.EscapeDataString(repo.Name)}/contents",
                         ct);
 
                     if (contentRes.IsSuccessStatusCode)

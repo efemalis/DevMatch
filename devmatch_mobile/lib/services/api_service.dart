@@ -198,13 +198,77 @@ class ApiService {
       );
 
       final data = jsonDecode(res.body);
-      if (res.statusCode == 200) {
-        return (true, data as JsonMap, 'Analiz tamamlandı');
+      if (res.statusCode != 202) {
+        return (false, null, (data['message'] ?? 'Analiz başarısız').toString());
       }
-      return (false, null, (data['message'] ?? 'Analiz başarısız').toString());
+      return await _waitForAnalysis(data['jobId'].toString());
     } catch (e) {
       return (false, null, 'Sunucuya bağlanılamadı: $e');
     }
+  }
+
+  /// Tarama sunucuda arka planda sürer; bitene kadar durumu sorulur.
+  static Future<(bool, JsonMap?, String)> _waitForAnalysis(String jobId) async {
+    final deadline = DateTime.now().add(const Duration(minutes: 2));
+    while (DateTime.now().isBefore(deadline)) {
+      await Future<void>.delayed(const Duration(seconds: 1));
+      final res = await http.get(
+        Uri.parse('$baseUrl/analysis/$jobId'),
+        headers: _headers,
+      );
+      if (res.statusCode != 200) {
+        return (false, null, 'Analiz durumu alınamadı');
+      }
+      final job = jsonDecode(res.body) as JsonMap;
+      if (job['status'] == 'Done') {
+        return (true, job['result'] as JsonMap?, 'Analiz tamamlandı');
+      }
+      if (job['status'] == 'Failed') {
+        return (
+          false,
+          null,
+          (job['errorMessage'] ?? 'Analiz başarısız').toString()
+        );
+      }
+    }
+    return (
+      false,
+      null,
+      'Tarama uzun sürdü. Sonuç, bitince son taramalarda görünür.'
+    );
+  }
+
+  static Future<(bool, String)> applyToJob(String jobId) async {
+    try {
+      final res = await http.post(
+        Uri.parse('$baseUrl/applications'),
+        headers: _headers,
+        body: jsonEncode({'jobPostingId': jobId}),
+      );
+      if (res.statusCode == 200) return (true, 'Başvurunuz iletildi');
+      final data = res.body.isEmpty ? null : jsonDecode(res.body);
+      return (
+        false,
+        ((data is Map ? data['message'] : null) ?? 'Başvuru gönderilemedi')
+            .toString()
+      );
+    } catch (_) {
+      return (false, 'Sunucuya bağlanılamadı, başvuru gönderilmedi');
+    }
+  }
+
+  static Future<Set<String>> getAppliedJobIds() async {
+    try {
+      final res = await http.get(
+        Uri.parse('$baseUrl/applications/my'),
+        headers: _headers,
+      );
+      if (res.statusCode == 200) {
+        final list = jsonDecode(res.body) as List<dynamic>;
+        return list.map((e) => e['jobPostingId'].toString()).toSet();
+      }
+    } catch (_) {}
+    return {};
   }
 
   static Future<List<dynamic>> getAnalysisHistory({String? userId}) async {
