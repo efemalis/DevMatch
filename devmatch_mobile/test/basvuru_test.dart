@@ -108,4 +108,74 @@ void main() {
       },
     );
   }
+
+  for (final accepted in [true, false]) {
+    testWidgets(
+      accepted
+          ? 'mülakat daveti adayın kendisine, ileri tarihli saatlerle gider'
+          : 'gönderilemeyen davet gönderilmiş görünmez',
+      (tester) async {
+        final sent = <Map<String, dynamic>>[];
+        final client = MockClient((req) async {
+          final path = req.url.path;
+          if (req.method == 'POST' && path.endsWith('/invites')) {
+            final body = jsonDecode(req.body) as Map<String, dynamic>;
+            if (!accepted) return _json({'message': 'Aday bulunamadı.'}, 400);
+            sent.add(body);
+            return _json({'id': 'd1', ...body});
+          }
+          if (req.method == 'POST') return _json({'shortlisted': true});
+          if (path.endsWith('/invites')) {
+            return _json([
+              for (final s in sent) {'id': 'd1', ...s}
+            ]);
+          }
+          return _json(path.endsWith('/discovery/candidates')
+              ? [
+                  {..._job, 'id': 'aday-1', 'name': 'Örnek Aday'}
+                ]
+              : <Object>[]);
+        });
+        tester.view.physicalSize = const Size(900, 2400);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+
+        Future<void> settle() async {
+          for (var i = 0; i < 4; i++) {
+            await tester.pump(const Duration(milliseconds: 500));
+          }
+        }
+
+        await http.runWithClient(() async {
+          await tester.pumpWidget(
+            const MaterialApp(home: HomeDiscoveryScreen(isCompany: true)),
+          );
+          await settle();
+          await tester.tap(find.text('Örnek Aday'));
+          await settle();
+          await tester.tap(find.text('Mülakat Daveti Gönder'));
+          await settle();
+          if (accepted) {
+            expect(find.text('Örnek Aday için mülakat daveti gönderildi.'),
+                findsOneWidget);
+            expect(sent.single['developerId'], 'aday-1');
+            expect(sent.single['availableSlots'], hasLength(3));
+            expect('${sent.single['availableSlots']}', isNot(contains('null')));
+          } else {
+            expect(find.text('Aday bulunamadı.'), findsOneWidget);
+          }
+          await tester.pump(const Duration(seconds: 3));
+          await settle();
+          await tester.tap(find.text('Örnek Aday').first);
+          await settle();
+          expect(
+              find.text(accepted
+                  ? 'Mülakat Daveti Gönderildi'
+                  : 'Mülakat Daveti Gönder'),
+              findsOneWidget);
+          await tester.pumpWidget(const SizedBox());
+        }, () => client);
+      },
+    );
+  }
 }

@@ -68,6 +68,7 @@ class _HomeDiscoveryScreenState extends State<HomeDiscoveryScreen> {
   bool _isLoadingHistory = false;
 
   final Set<String> _applying = {};
+  final Set<String> _inviting = {};
 
   final List<String> _filters = ['Tümü', '%75+ Uyum', 'C#', 'Flutter', 'Go'];
 
@@ -161,6 +162,7 @@ class _HomeDiscoveryScreenState extends State<HomeDiscoveryScreen> {
         _invites = rawList.map((e) {
           return InterviewInvite(
             id: e['id'].toString(),
+            developerId: e['developerId']?.toString(),
             companyName: e['companyName']?.toString() ?? '',
             candidateName: e['candidateName']?.toString() ?? '',
             roleTitle: e['roleTitle']?.toString() ?? '',
@@ -234,6 +236,50 @@ class _HomeDiscoveryScreenState extends State<HomeDiscoveryScreen> {
       ok ? '${item.name} ilanına başvurunuz iletildi.' : message,
       error: !ok,
     );
+  }
+
+  bool _isInvited(MatchProfileItem item) =>
+      _invites.any((inv) => inv.developerId == item.id);
+
+  Future<void> _invite(MatchProfileItem item) async {
+    if (_isInvited(item) || _inviting.contains(item.id)) return;
+    HapticFeedback.selectionClick();
+    _inviting.add(item.id);
+    final (ok, message) = await ApiService.createInvite(
+      companyId: _activeUserId,
+      developerId: item.id,
+      companyName: ApiService.currentUser?['fullName']?.toString() ??
+          'DevMatch Kurumsal İK',
+      candidateName: item.name,
+      roleTitle: item.role,
+      availableSlots: _upcomingSlots(DateTime.now()),
+    );
+    if (ok) await _loadInvites();
+    _inviting.remove(item.id);
+    if (!mounted) return;
+    if (ok && !item.shortlisted) _toggleSaved(item);
+    _showActionSnackBar(
+      ok ? '${item.name} için mülakat daveti gönderildi.' : message,
+      error: !ok,
+    );
+  }
+
+  /// Yarından sonraki ilk üç iş günü.
+  static List<String> _upcomingSlots(DateTime now) {
+    const months = [
+      'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', //
+      'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık',
+    ];
+    const days = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma'];
+    const hours = ['14:00', '11:00', '16:00'];
+    final slots = <String>[];
+    for (var i = 2; slots.length < hours.length; i++) {
+      final d = DateTime(now.year, now.month, now.day + i);
+      if (d.weekday > DateTime.friday) continue;
+      slots.add('${d.day} ${months[d.month - 1]} ${days[d.weekday - 1]}'
+          ' • ${hours[slots.length]}');
+    }
+    return slots;
   }
 
   Future<void> _logout() async {
@@ -715,6 +761,8 @@ class _HomeDiscoveryScreenState extends State<HomeDiscoveryScreen> {
               minChildSize: 0.5,
               builder: (_, scrollController) {
                 final scoreCol = _scoreColor(item.totalScore);
+                final sent =
+                    widget.isCompany ? _isInvited(item) : item.shortlisted;
                 return ClipRRect(
                   borderRadius:
                       const BorderRadius.vertical(top: Radius.circular(28)),
@@ -893,50 +941,11 @@ class _HomeDiscoveryScreenState extends State<HomeDiscoveryScreen> {
                               padding: const EdgeInsets.fromLTRB(22, 10, 22, 24),
                               child: GestureDetector(
                                 onTap: () async {
-                                  if (!widget.isCompany) {
-                                    if (item.shortlisted) return;
-                                    await _apply(item);
-                                    if (ctx.mounted) Navigator.of(ctx).pop();
-                                    return;
-                                  }
-                                  if (!item.shortlisted) {
-                                    await _toggleSaved(item);
-                                    setSheetState(() {});
-                                  }
-                                  if (widget.isCompany) {
-                                    final alreadyExists = _invites.any(
-                                      (inv) => inv.candidateName == item.name,
-                                    );
-                                    if (!alreadyExists) {
-                                      final companyId = _activeUserId;
-                                      final companyName = ApiService
-                                              .currentUser?['fullName']
-                                              ?.toString() ??
-                                          'DevMatch Kurumsal İK';
-
-                                      final ok = await ApiService.createInvite(
-                                        companyId: companyId,
-                                        developerId:
-                                            'item.id,',
-                                        companyName: companyName,
-                                        candidateName: item.name,
-                                        roleTitle: item.role,
-                                        availableSlots: const [
-                                          '1 Aralık Salı • 14:00',
-                                          '2 Aralık Çarşamba • 11:00',
-                                          '3 Aralık Perşembe • 16:00',
-                                        ],
-                                      );
-                                      if (ok) {
-                                        await _loadInvites();
-                                      }
-                                    }
-                                  }
-                                  if (!ctx.mounted) return;
-                                  Navigator.of(ctx).pop();
-                                  _showActionSnackBar(
-                                    '${item.name} için mülakat daveti SQL Server\'a kaydedildi.',
-                                  );
+                                  if (sent) return;
+                                  await (widget.isCompany
+                                      ? _invite(item)
+                                      : _apply(item));
+                                  if (ctx.mounted) Navigator.of(ctx).pop();
                                 },
                                 child: Container(
                                   width: double.infinity,
@@ -950,7 +959,7 @@ class _HomeDiscoveryScreenState extends State<HomeDiscoveryScreen> {
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       Icon(
-                                        item.shortlisted
+                                        sent
                                             ? Icons.check_rounded
                                             : (widget.isCompany
                                                 ? Icons.calendar_month_rounded
@@ -961,10 +970,10 @@ class _HomeDiscoveryScreenState extends State<HomeDiscoveryScreen> {
                                       const SizedBox(width: 8),
                                       Text(
                                         widget.isCompany
-                                            ? (item.shortlisted
+                                            ? (sent
                                                 ? 'Mülakat Daveti Gönderildi'
                                                 : 'Mülakat Daveti Gönder')
-                                            : (item.shortlisted
+                                            : (sent
                                                 ? 'Başvuru İletildi'
                                                 : 'Tek Tıkla Başvur'),
                                         style: _t(14,

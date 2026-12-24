@@ -58,6 +58,7 @@ class MatchProfileItem {
 
 class InterviewInvite {
   final String id;
+  final String? developerId;
   final String companyName;
   final String candidateName;
   final String roleTitle;
@@ -66,6 +67,7 @@ class InterviewInvite {
 
   InterviewInvite({
     required this.id,
+    this.developerId,
     required this.companyName,
     required this.candidateName,
     required this.roleTitle,

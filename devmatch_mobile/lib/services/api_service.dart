@@ -150,7 +150,7 @@ class ApiService {
     return [];
   }
 
-  static Future<bool> createInvite({
+  static Future<(bool, String)> createInvite({
     required String companyId,
     required String developerId,
     required String companyName,
@@ -158,19 +158,29 @@ class ApiService {
     required String roleTitle,
     required List<String> availableSlots,
   }) async {
-    final res = await http.post(
-      Uri.parse('$baseUrl/invites'),
-      headers: _headers,
-      body: jsonEncode({
-        'companyId': companyId,
-        'developerId': developerId,
-        'companyName': companyName,
-        'candidateName': candidateName,
-        'roleTitle': roleTitle,
-        'availableSlots': availableSlots,
-      }),
-    );
-    return res.statusCode == 200;
+    try {
+      final res = await http.post(
+        Uri.parse('$baseUrl/invites'),
+        headers: _headers,
+        body: jsonEncode({
+          'companyId': companyId,
+          'developerId': developerId,
+          'companyName': companyName,
+          'candidateName': candidateName,
+          'roleTitle': roleTitle,
+          'availableSlots': availableSlots,
+        }),
+      );
+      if (res.statusCode == 200) return (true, 'Davet gönderildi');
+      final data = res.body.isEmpty ? null : jsonDecode(res.body);
+      return (
+        false,
+        ((data is Map ? data['message'] : null) ?? 'Davet gönderilemedi')
+            .toString()
+      );
+    } catch (_) {
+      return (false, 'Sunucuya bağlanılamadı, davet gönderilmedi');
+    }
   }
 
   static Future<bool> selectInviteSlot(String inviteId, String slot) async {
